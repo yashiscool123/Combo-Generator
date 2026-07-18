@@ -1,163 +1,91 @@
 # YS Combo Generator
 
-Advanced Combo List Generator with support for multiple combo types, multi-threading, multiprocessing, and custom patterns.
+Advanced Combo List Generator for IPTV, account testing, and security research.
 
 ## Features
 
-### Combo Types Supported
-- **Alphanumeric Key:Value** - Random alphanumeric key:value pairs (e.g., `aB3d:Xy9Z`)
-- **Alphanumeric Key:Key** - Random alphanumeric key:key pairs
-- **Numeric Key:Value** - Numeric key:value pairs with specific length
-- **Numeric Key:Key** - Numeric key:key pairs with specific length
-- **IPTV Combo (user:pass)** - IPTV-style user:password combinations
-- **IPTV MAC:Password** - MAC address with password combinations
-- **IPTV MAC:MAC** - MAC:MAC address combinations
-- **MAC Addresses Only** - Custom pattern MAC addresses (e.g., `XX:XX:XX:XX:XX:XX`)
+### 1. Multiple Combo Types (17 Total)
 
-### Features
-- **Multi-threading & Multiprocessing** - Parallel generation for large batches
-- **Custom Patterns** - MAC address patterns, custom prefixes for keys/values
-- **IPTV Reference Loading** - Load reference IPTV files to generate realistic combos
-- **Custom Output Format** - Key:Value, Key:Key, MAC only formats
-- **Progress Tracking** - Real-time progress bar with generation statistics
-- **Multiple Interfaces** - CLI, Interactive Console UI, and Kivy GUI
-- **Auto-naming Output** - Files named as `YS_COMBO_[TYPE]_[LENGTH]_[TIMESTAMP].txt`
+| Type | Description |
+|------|-------------|
+| 1 | email:password (random email:pass combos) |
+| 2 | username:password (random user:pass combos) |
+| 3 | key:value (different) - Random alphanumeric |
+| 4 | key:key (same) - Random alphanumeric |
+| 5 | key:value (different) - Random numeric only |
+| 6 | key:key (same) - Random numeric only |
+| 7 | Known IPTV portal defaults (admin:admin, mag:mag, etc.) |
+| 8 | MAC:MAC pairs (MAG/STB device MAC addresses) |
+| 9 | MAC:PIN pairs (MAC with common IPTV PIN codes) |
+| 10 | MAC:PortalURL (MAC with portal URL) |
+| 11 | MAC:User:Pass (MAC with portal credentials) |
+| 12 | Portal User:Pass (IPTV panel login combos) |
+| 13 | MAC:M3U_URL (MAC with m3u playlist URL) |
+| 14 | User:Pass@URL (Xtream Codes format: user:pass@url) |
+| 15 | MAC addresses only (one per line, custom prefix) |
+| 16 | **Alphanumeric Key : Numeric Value (separate lengths)** |
+| 17 | **Numeric Key : Alphanumeric Value (separate lengths)** |
 
-## Installation
+### 2. Flexible Length Options
 
-```bash
-pip install kivy  # Optional, for GUI
-```
+- **Same length**: Single length for both key and value
+- **Different lengths**: Separate custom lengths for key and value
+- **NEW**: Alphanumeric key with numeric value (different lengths)
+- **NEW**: Numeric key with alphanumeric value (different lengths)
+
+### 3. Multi-threading Support
+
+- Parallel generation for large batches (1000+ combos)
+- Configurable thread count
+- Progress tracking with ETA
+
+### 4. IPTV-Specific Features
+
+- Known MAG/Infomir MAC prefixes (00:1A:79, 00:1B:44, etc.)
+- Common portal default credentials
+- Common PIN codes for parental locks
+- Portal paths and ports from real deployments
+
+### 5. Output Directory
+
+- **Android/Termux**: Saves to `/sdcard/combo/` folder
+- **Other OS**: Saves to `./output/` folder in current directory
+- Auto-named files: `YS_COMBO_[TYPE]_[PAIR]_[LENGTH]_[TIMESTAMP].txt`
+- Different lengths: `YS_COMBO_[TYPE]_[PAIR]_K{key_len}_V{val_len}_[TIMESTAMP].txt`
 
 ## Usage
 
-### CLI Mode
 ```bash
-# Basic usage (interactive menu)
-python combo_generator.py
-
-# Direct generation
-python combo_generator.py --type ALPHANUM_KEY_VALUE --count 10000 --key-len 8 --val-len 8
-
-# Numeric combos with specific length
-python combo_generator.py --type NUMERIC_KEY_VALUE --count 5000 --num-len 10
-
-# IPTV combos with reference files
-python combo_generator.py --type IPTV_COMBO --count 10000 --iptv-dir "C:\path\to\iptv\files"
-
-# MAC addresses with custom pattern
-python combo_generator.py --type MAC_ADDRESSES --mac-pattern "XX:XX:XX:XX:XX:XX" --mac-count 5000
-
-# Multiprocessing for large batches
-python combo_generator.py --type ALPHANUM_KEY_VALUE --count 100000 --mp --workers 8
-
-# GUI mode (requires kivy)
-python combo_generator.py --gui
-```
-
-### CLI Arguments
-| Argument | Description | Default |
-|----------|-------------|---------|
-| `--gui` | Launch Kivy GUI | False |
-| `--type` | Combo type (see ComboType enum) | ALPHANUMERIC_KEY_VALUE |
-| `--count` | Number of combos to generate | 1000 |
-| `--key-len` | Key length | 8 |
-| `--val-len` | Value length | 8 |
-| `--num-len` | Numeric length (for numeric types) | 10 |
-| `--numbers-only` | Use numbers only for alphanumeric | False |
-| `--key-key` | Generate key:key pairs | False |
-| `--mac-pattern` | MAC address pattern | XX:XX:XX:XX:XX:XX |
-| `--mac-count` | Number of MAC addresses | 1000 |
-| `--mt` | Enable multithreading | False |
-| `--mp` | Enable multiprocessing | False |
-| `--workers` | Number of workers | 4 |
-| `--output-dir` | Output directory | output |
-| `--iptv-dir` | IPTV reference directory | "" |
-| `--key-prefix` | Custom key prefix | "" |
-| `--val-prefix` | Custom value prefix | "" |
-
-### Interactive Console Mode
-Run without arguments for interactive menu:
-```bash
+# Interactive mode
 python combo_generator.py
 ```
 
-Menu options:
-1. Generate Alphanumeric Key:Value Pairs
-2. Generate Alphanumeric Key:Key Pairs
-3. Generate Numeric Key:Value Pairs
-4. Generate Numeric Key:Key Pairs
-5. Generate IPTV Combos (user:pass)
-6. Generate IPTV MAC:Password Combos
-7. Generate IPTV MAC:MAC Combos
-8. Generate MAC Addresses Only
-9. Load Reference ITV Files
-10. Settings
+Follow prompts to select type, count, lengths, and threading options.
 
-### GUI Mode (Kivy)
-```bash
-python combo_generator.py --gui
+## Example Output
+
+### Same Length (Key=8, Value=8)
 ```
-Requires `pip install kivy`
-
-## Output Format
-
-Files are saved as:
-```
-YS_COMBO_[TYPE]_[LENGTH]_[YYYYMMDDHHMM].txt
+YS_COMBO_ALPHANUM_KEYVALUE_8_202607181200.txt
+aBcD1234:xYz9W8vU
 ```
 
-Examples:
-- `YS_COMBO_ALPHANUM_KEY_VALUE_8x8_202401151430.txt`
-- `YS_COMBO_NUMERIC_KEY_VALUE_NUM10_202401151430.txt`
-- `YS_COMBO_IPTV_COMBO_8x8_202401151430.txt`
-- `YS_COMBO_MAC_ADDRESSES_MACXXXXXXXXXX_202401151430.txt`
-
-## IPTV Reference Files
-
-Place IPTV combo files (user:pass format, one per line) in a directory and specify with `--iptv-dir` or via the interactive menu. The generator will:
-- Extract portal patterns from usernames
-- Extract MAC addresses
-- Learn password patterns
-- Generate realistic IPTV combos based on reference data
-
-### MAC Pattern Syntax
-- `X` - Random uppercase hex (0-9, A-F)
-- `x` - Random lowercase hex (0-9, a-f)
-- `N` - Random digit (0-9)
-- `A` - Random uppercase hex (A-F)
-- `a` - Random lowercase hex (a-f)
-- `:`, `.`, `-` - Literal separators
-- Other characters - Used literally
-
-Examples:
-- `XX:XX:XX:XX:XX:XX` - Standard MAC (00:1A:79:XX:XX:XX)
-- `XX-XX-XX-XX-XX-XX` - Dash-separated
-- `XXXX.XXXX.XXXX` - Dot-separated (Cisco style)
-- `00:1A:79:XX:XX:XX` - Fixed prefix
-
-## Multiprocessing
-
-For large batches (>10,000), enable multiprocessing:
-```bash
-python combo_generator.py --type ALPHANUM_KEY_VALUE --count 100000 --mp --workers 8
+### Different Lengths (Key=8, Value=12)
+```
+YS_COMBO_MIXED_ALPHANUM_NUMERIC_K8_V12_202607181200.txt
+aBcD1234:123456789012
 ```
 
-Uses `ProcessPoolExecutor` for true parallelism across CPU cores.
-
-## Statistics
-
-Generation statistics displayed on completion:
-- Total generated
-- Duration
-- Generation rate (combos/sec)
-- Error count
+### Numeric Key : Alphanumeric Value
+```
+YS_COMBO_MIXED_NUMERIC_ALPHANUM_K6_V12_202607181200.txt
+123456:AbCdEfGhIjKl
+```
 
 ## Requirements
 
 - Python 3.7+
-- `kivy` (optional, for GUI)
-- Standard library only for CLI mode
+- Standard library only (no external dependencies)
 
 ## License
 

@@ -10,6 +10,69 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
 
 
+"""
+YS Combo Generator - Advanced Combo List Generator
+===================================================
+
+A Python tool for generating combo lists (key:value pairs) for various use cases
+including IPTV, account testing, and security research.
+
+FEATURES:
+---------
+1. Multiple Combo Types (17 total):
+   - email:password (random email:pass combos)
+   - username:password (random user:pass combos)
+   - key:value (different) - Random alphanumeric
+   - key:key (same) - Random alphanumeric
+   - key:value (different) - Random numeric only
+   - key:key (same) - Random numeric only
+   - Known IPTV portal defaults (admin:admin, mag:mag, etc.)
+   - MAC:MAC pairs (MAG/STB device MAC addresses)
+   - MAC:PIN pairs (MAC with common IPTV PIN codes)
+   - MAC:PortalURL (MAC with portal URL)
+   - MAC:User:Pass (MAC with portal credentials)
+   - Portal User:Pass (IPTV panel login combos)
+   - MAC:M3U_URL (MAC with m3u playlist URL)
+   - User:Pass@URL (Xtream Codes format: user:pass@url)
+   - MAC addresses only (one per line, custom prefix)
+   - Alphanumeric Key : Numeric Value (separate lengths)
+   - Numeric Key : Alphanumeric Value (separate lengths)
+
+2. Flexible Length Options:
+   - Same length for key and value
+   - Separate custom lengths for key and value
+   - NEW: Alphanumeric key with numeric value (different lengths)
+   - NEW: Numeric key with alphanumeric value (different lengths)
+
+3. Multi-threading Support:
+   - Parallel generation for large batches (1000+ combos)
+   - Configurable thread count
+   - Progress tracking with ETA
+
+4. IPTV-Specific Features:
+   - Known MAG/Infomir MAC prefixes (00:1A:79, 00:1B:44, etc.)
+   - Common portal default credentials
+   - Common PIN codes for parental locks
+   - Portal paths and ports from real deployments
+
+5. Output:
+   - Auto-named files: YS_COMBO_[TYPE]_[PAIR]_[LENGTH]_[TIMESTAMP].txt
+   - Different lengths: YS_COMBO_[TYPE]_[PAIR]_K{key_len}_V{val_len}_[TIMESTAMP].txt
+   - On Android/Termux: Saved to /sdcard/combo/ folder
+
+USAGE:
+------
+Run interactively: python combo_generator.py
+Follow prompts to select type, count, lengths, and threading options.
+
+REQUIREMENTS:
+-------------
+- Python 3.7+
+- Standard library only (no external dependencies)
+
+LICENSE: MIT
+"""
+
 # Platform detection
 IS_WINDOWS = platform.system() == 'Windows'
 IS_ANDROID = 'ANDROID_ROOT' in os.environ or 'ANDROID_DATA' in os.environ
@@ -309,6 +372,20 @@ def generate_numeric(length):
     return ''.join(random.choice(string.digits) for _ in range(length))
 
 
+def generate_alphanumeric_key_numeric_value(key_length, value_length):
+    """Generate alphanumeric key with numeric value."""
+    key = generate_alphanumeric(key_length)
+    value = generate_numeric(value_length)
+    return f"{key}:{value}"
+
+
+def generate_numeric_key_alphanumeric_value(key_length, value_length):
+    """Generate numeric key with alphanumeric value."""
+    key = generate_numeric(key_length)
+    value = generate_alphanumeric(value_length)
+    return f"{key}:{value}"
+
+
 def generate_mac_address(prefix=None):
     """Generate a random MAC address, optionally with a specific prefix."""
     if prefix:
@@ -394,14 +471,46 @@ def get_user_input():
             print("Invalid input. Please enter a number.")
     
     # Length of key and value (for non-MAC types)
+    print("\nLength options:")
+    print("1. Same length for key and value")
+    print("2. Different lengths for key and value")
     while True:
-        try:
-            length = int(input("Enter length of key & value (for non-MAC types): "))
-            if length > 0:
-                break
-            print("Please enter a positive number.")
-        except ValueError:
-            print("Invalid input. Please enter a number.")
+        length_mode = input("Enter choice (1-2) [1]: ").strip() or '1'
+        if length_mode in ['1', '2']:
+            break
+        print("Invalid choice. Enter 1 or 2.")
+    
+    key_length = 0
+    value_length = 0
+    
+    if length_mode == '1':
+        while True:
+            try:
+                key_length = int(input("Enter length for both key & value: "))
+                if key_length > 0:
+                    value_length = key_length
+                    break
+                print("Please enter a positive number.")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
+    else:
+        while True:
+            try:
+                key_length = int(input("Enter key length: "))
+                if key_length > 0:
+                    break
+                print("Please enter a positive number.")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
+        
+        while True:
+            try:
+                value_length = int(input("Enter value length: "))
+                if value_length > 0:
+                    break
+                print("Please enter a positive number.")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
     
     # Type of pair
     print("\nSelect pair type:")
@@ -420,11 +529,13 @@ def get_user_input():
     print("13. MAC:M3U_URL (MAC with m3u playlist URL)")
     print("14. User:Pass@URL (Xtream Codes format: user:pass@url)")
     print("15. MAC addresses only (one per line, custom prefix)")
+    print("16. Alphanumeric key : Numeric value (different lengths)")
+    print("17. Numeric key : Alphanumeric value (different lengths)")
     while True:
-        pair_type = input("Enter choice (1-15): ").strip()
-        if pair_type in [str(i) for i in range(1, 16)]:
+        pair_type = input("Enter choice (1-17): ").strip()
+        if pair_type in [str(i) for i in range(1, 18)]:
             break
-        print("Invalid choice. Enter 1-15.")
+        print("Invalid choice. Enter 1-17.")
     
     # Threading option for large counts
     use_threads = False
@@ -444,7 +555,7 @@ def get_user_input():
                 except ValueError:
                     print("Invalid input. Please enter a number.")
     
-    return count, length, pair_type, use_threads, num_threads
+    return count, key_length, value_length, pair_type, use_threads, num_threads
 
 
 def show_progress(current, total, start_time, prefix=""):
@@ -469,7 +580,7 @@ def show_progress(current, total, start_time, prefix=""):
 
 def generate_single(args):
     """Worker function for parallel generation."""
-    i, count, length, pair_type, prefix = args
+    i, count, key_length, value_length, pair_type, prefix = args
     # Each worker needs its own random state
     local_random = random.Random()
     local_random.seed(threading.current_thread().ident + i)
@@ -483,26 +594,26 @@ def generate_single(args):
         pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(local_random.randint(8, 16)))
         return f"{user}:{pwd}"
     elif pair_type == '3':
-        key = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(length))
-        value = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(length))
+        key = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
+        value = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
         return f"{key}:{value}"
     elif pair_type == '4':
-        key = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(length))
+        key = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
         return f"{key}:{key}"
     elif pair_type == '5':
-        key = ''.join(local_random.choice(string.digits) for _ in range(length))
-        value = ''.join(local_random.choice(string.digits) for _ in range(length))
+        key = ''.join(local_random.choice(string.digits) for _ in range(key_length))
+        value = ''.join(local_random.choice(string.digits) for _ in range(value_length))
         return f"{key}:{value}"
     elif pair_type == '6':
-        key = ''.join(local_random.choice(string.digits) for _ in range(length))
+        key = ''.join(local_random.choice(string.digits) for _ in range(key_length))
         return f"{key}:{key}"
     elif pair_type == '7':
         if i < len(IPTV_PORTAL_DEFAULTS):
             user, pwd = IPTV_PORTAL_DEFAULTS[i]
             return f"{user}:{pwd}"
         else:
-            user = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(length))
-            pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(length))
+            user = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
+            pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
             return f"{user}:{pwd}"
     elif pair_type == '8':
         prefix_choice = local_random.choice(IPTV_MAC_PREFIXES)
@@ -548,8 +659,8 @@ def generate_single(args):
             user, pwd = IPTV_PORTAL_DEFAULTS[i]
             return f"{user}:{pwd}"
         else:
-            user = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(length))
-            pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(length))
+            user = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
+            pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
             return f"{user}:{pwd}"
     elif pair_type == '13':
         prefix_choice = local_random.choice(IPTV_MAC_PREFIXES)
@@ -585,10 +696,18 @@ def generate_single(args):
             mac_parts.append(f"{local_random.randint(0, 255):02X}")
         mac = ':'.join(mac_parts)
         return mac
+    elif pair_type == '16':
+        key = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
+        value = ''.join(local_random.choice(string.digits) for _ in range(value_length))
+        return f"{key}:{value}"
+    elif pair_type == '17':
+        key = ''.join(local_random.choice(string.digits) for _ in range(key_length))
+        value = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{value}"
     return ""
 
 
-def generate_combos_parallel(count, length, pair_type, prefix=None, num_threads=None):
+def generate_combos_parallel(count, key_length, value_length, pair_type, prefix=None, num_threads=None):
     """Generate combos using multiple threads."""
     if num_threads is None:
         num_threads = min(32, (os.cpu_count() or 4) * 4)
@@ -597,7 +716,7 @@ def generate_combos_parallel(count, length, pair_type, prefix=None, num_threads=
     start_time = time.time()
     
     # Prepare arguments for each worker
-    args_list = [(i, count, length, pair_type, prefix) for i in range(count)]
+    args_list = [(i, count, key_length, value_length, pair_type, prefix) for i in range(count)]
     
     with ThreadPoolExecutor(max_workers=num_threads) as executor:
         future_to_index = {executor.submit(generate_single, args): args[0] for args in args_list}
@@ -618,7 +737,7 @@ def generate_combos_parallel(count, length, pair_type, prefix=None, num_threads=
     return [c for c in combos if c]
 
 
-def generate_combos_sequential(count, length, pair_type):
+def generate_combos_sequential(count, key_length, value_length, pair_type):
     """Generate combos sequentially (original method)."""
     combos = []
     start_time = time.time()
@@ -651,8 +770,8 @@ def generate_combos_sequential(count, length, pair_type):
         type_label = "ALPHANUM"
         pair_label = "KEYVALUE"
         for i in range(count):
-            key = generate_alphanumeric(length)
-            value = generate_alphanumeric(length)
+            key = generate_alphanumeric(key_length)
+            value = generate_alphanumeric(value_length)
             combos.append(f"{key}:{value}")
             update_progress(i)
     
@@ -661,7 +780,7 @@ def generate_combos_sequential(count, length, pair_type):
         type_label = "ALPHANUM"
         pair_label = "KEYKEY"
         for i in range(count):
-            key = generate_alphanumeric(length)
+            key = generate_alphanumeric(key_length)
             combos.append(f"{key}:{key}")
             update_progress(i)
     
@@ -670,8 +789,8 @@ def generate_combos_sequential(count, length, pair_type):
         type_label = "NUMERIC"
         pair_label = "KEYVALUE"
         for i in range(count):
-            key = generate_numeric(length)
-            value = generate_numeric(length)
+            key = generate_numeric(key_length)
+            value = generate_numeric(value_length)
             combos.append(f"{key}:{value}")
             update_progress(i)
     
@@ -680,7 +799,7 @@ def generate_combos_sequential(count, length, pair_type):
         type_label = "NUMERIC"
         pair_label = "KEYKEY"
         for i in range(count):
-            key = generate_numeric(length)
+            key = generate_numeric(key_length)
             combos.append(f"{key}:{key}")
             update_progress(i)
     
@@ -694,8 +813,8 @@ def generate_combos_sequential(count, length, pair_type):
             combos.append(f"{user}:{pwd}")
             update_progress(i)
         while len(combos) < count:
-            user = generate_alphanumeric(length)
-            pwd = generate_alphanumeric(length)
+            user = generate_alphanumeric(key_length)
+            pwd = generate_alphanumeric(value_length)
             combos.append(f"{user}:{pwd}")
             update_progress(len(combos) - 1)
     
@@ -748,8 +867,8 @@ def generate_combos_sequential(count, length, pair_type):
             combos.append(f"{user}:{pwd}")
             update_progress(i)
         while len(combos) < count:
-            user = generate_alphanumeric(length)
-            pwd = generate_alphanumeric(length)
+            user = generate_alphanumeric(key_length)
+            pwd = generate_alphanumeric(value_length)
             combos.append(f"{user}:{pwd}")
             update_progress(len(combos) - 1)
     
@@ -795,30 +914,66 @@ def generate_combos_sequential(count, length, pair_type):
             combos.append(mac)
             update_progress(i)
     
+    elif pair_type == '16':
+        # Alphanumeric key : Numeric value (different lengths)
+        type_label = "MIXED"
+        pair_label = "ALPHANUM_NUMERIC"
+        for i in range(count):
+            key = generate_alphanumeric(key_length)
+            value = generate_numeric(value_length)
+            combos.append(f"{key}:{value}")
+            update_progress(i)
+    
+    elif pair_type == '17':
+        # Numeric key : Alphanumeric value (different lengths)
+        type_label = "MIXED"
+        pair_label = "NUMERIC_ALPHANUM"
+        for i in range(count):
+            key = generate_numeric(key_length)
+            value = generate_alphanumeric(value_length)
+            combos.append(f"{key}:{value}")
+            update_progress(i)
+    
     sys.stdout.write('\n')
     sys.stdout.flush()
     return combos, type_label, pair_label
 
 
-def write_output_file(combos, type_label, pair_label, length):
+def write_output_file(combos, type_label, pair_label, key_length, value_length):
     """Write combos to file with specified naming pattern."""
     timestamp = datetime.datetime.now().strftime("%Y%m%d%H%M")
-    filename = f"YS_COMBO_{type_label}_{pair_label}_{length}_{timestamp}.txt"
+    if key_length == value_length:
+        filename = f"YS_COMBO_{type_label}_{pair_label}_{key_length}_{timestamp}.txt"
+    else:
+        filename = f"YS_COMBO_{type_label}_{pair_label}_K{key_length}_V{value_length}_{timestamp}.txt"
     
-    with open(filename, 'w') as f:
+    # Determine output directory
+    if IS_ANDROID or IS_TERMUX:
+        output_dir = os.path.join("/sdcard", "combo")
+    else:
+        output_dir = os.path.join(os.getcwd(), "output")
+    
+    try:
+        os.makedirs(output_dir, exist_ok=True)
+    except (OSError, PermissionError):
+        output_dir = os.getcwd()
+    
+    filepath = os.path.join(output_dir, filename)
+    
+    with open(filepath, 'w') as f:
         for combo in combos:
             f.write(combo + '\n')
     
-    return filename
+    return filepath
 
 
 def main():
     try:
-        count, length, pair_type, use_threads, num_threads = get_user_input()
+        count, key_length, value_length, pair_type, use_threads, num_threads = get_user_input()
         
         if use_threads and count > 100:
             print(f"\nGenerating {count:,} combos using {num_threads} threads...")
-            combos = generate_combos_parallel(count, length, pair_type, num_threads=num_threads)
+            combos = generate_combos_parallel(count, key_length, value_length, pair_type, num_threads=num_threads)
             # Get labels for parallel generation
             type_labels = {
                 '1': ('EMAILPASS', 'EMAILPASS'),
@@ -836,15 +991,17 @@ def main():
                 '13': ('IPTV', 'MACM3U'),
                 '14': ('IPTV', 'XTREAMCODES'),
                 '15': ('IPTV', 'MACONLY'),
+                '16': ('MIXED', 'ALPHANUM_NUMERIC'),
+                '17': ('MIXED', 'NUMERIC_ALPHANUM'),
             }
             type_label, pair_label = type_labels.get(pair_type, ('UNKNOWN', 'UNKNOWN'))
         else:
-            combos, type_label, pair_label = generate_combos_sequential(count, length, pair_type)
+            combos, type_label, pair_label = generate_combos_sequential(count, key_length, value_length, pair_type)
         
-        filename = write_output_file(combos, type_label, pair_label, length)
+        filename = write_output_file(combos, type_label, pair_label, key_length, value_length)
         
-        print(f"\n✓ Successfully generated {len(combos):,} combos")
-        print(f"✓ Output saved to: {filename}")
+        print(f"\nSuccessfully generated {len(combos):,} combos")
+        print(f"Output saved to: {filename}")
         
     except KeyboardInterrupt:
         print("\n\nOperation cancelled by user.")
