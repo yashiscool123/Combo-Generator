@@ -4,7 +4,7 @@ Advanced Combo List Generator for IPTV, account testing, and security research.
 
 ## Features
 
-### 1. Multiple Combo Types (17 Total)
+### 1. Multiple Combo Types (33 Total)
 
 | Type | Description |
 |------|-------------|
@@ -25,6 +25,22 @@ Advanced Combo List Generator for IPTV, account testing, and security research.
 | 15 | MAC addresses only (one per line, custom prefix) |
 | 16 | **Alphanumeric Key : Numeric Value (separate lengths)** |
 | 17 | **Numeric Key : Alphanumeric Value (separate lengths)** |
+| 18 | **Indian names : names** (e.g., RahulSharma123:AnitaPatel456) |
+| 19 | **Pakistani names : names** (e.g., AliKhan456:FatimaAli789) |
+| 20 | **European names : names** (e.g., HansMueller789:AnnaSchmidt123) |
+| 21 | **American names : names** (e.g., JohnSmith999:EmilyJohnson456) |
+| 22 | **Indian names : passwords** (e.g., RahulSharma123:Pass1234) |
+| 23 | **Pakistani names : passwords** (e.g., AliKhan456:Pass4567) |
+| 24 | **European names : passwords** (e.g., HansMueller789:Pass7890) |
+| 25 | **American names : passwords** (e.g., JohnSmith999:Pass9999) |
+| 26 | **Indian first names only : names** (variations) |
+| 27 | **Pakistani first names only : names** (variations) |
+| 28 | **European first names only : names** (variations) |
+| 29 | **American first names only : names** (variations) |
+| 30 | **Indian first names only : passwords** (variations) |
+| 31 | **Pakistani first names only : passwords** (variations) |
+| 32 | **European first names only : passwords** (variations) |
+| 33 | **American first names only : passwords** (variations) |
 
 ### 2. Flexible Length Options
 
@@ -46,7 +62,26 @@ Advanced Combo List Generator for IPTV, account testing, and security research.
 - Common PIN codes for parental locks
 - Portal paths and ports from real deployments
 
-### 5. Output Directory
+### 5. Name-Based Generation (NEW)
+
+- **Indian names**: 100+ first names, 50+ last names (Hindi, Punjabi, Bengali, etc.)
+- **Pakistani names**: 50+ first names, 30+ last names (Urdu, Punjabi, Sindhi, etc.)
+- **European names**: 100+ first names, 80+ last names (German, French, Spanish, etc.)
+- **American names**: 100+ first names, 100+ last names (from US census data)
+- **Two modes**: name:name pairs or name:password pairs
+- Multiple username patterns (first.last, first_last, firstlast, initial+last, etc.)
+- Optional numeric suffixes (1-9999)
+
+### 6. First-Name-Only Generation (NEW)
+
+Generate combos using only first names with multiple variations:
+- **Key patterns**: `first123`, `first123fir`, `first123`, `fFirst123`, `first_123`, `first.123`, `first123x`
+- **Value patterns** (names): Same variations with different first names
+- **Value patterns** (passwords): Random alphanumeric passwords
+- 4 regions: Indian, Pakistani, European, American
+- Works with multi-threading
+
+### 7. Output Directory
 
 - **Android/Termux**: Saves to `/sdcard/combo/` folder
 - **Other OS**: Saves to `./output/` folder in current directory
@@ -80,6 +115,34 @@ aBcD1234:123456789012
 ```
 YS_COMBO_MIXED_NUMERIC_ALPHANUM_K6_V12_202607181200.txt
 123456:AbCdEfGhIjKl
+```
+
+### Indian Names : Names
+```
+YS_COMBO_NAMES_INDIAN_NAMES_8_202607181200.txt
+RahulSharma123:AnitaPatel456
+Priya.Singh987:RajeshKumar654
+```
+
+### European Names : Passwords
+```
+YS_COMBO_NAMES_EUROPEAN_NAME_PASS_8_202607181200.txt
+HansMueller789:aBcD1234
+Marie.Dubois456:PassWord789
+```
+
+### Indian First Names Only : Names
+```
+YS_COMBO_NAMES_INDIAN_FIRSTONLY_NAMES_8_202607181200.txt
+Rahul4567rah:Priya1234pri
+Sandeep_789:Neha.567
+```
+
+### American First Names Only : Passwords
+```
+YS_COMBO_NAMES_AMERICAN_FIRSTONLY_PASS_8_202607181200.txt
+John4567joh:aBcD1234
+Mary.789:PassWord567
 ```
 
 ## Requirements

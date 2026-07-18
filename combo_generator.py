@@ -360,6 +360,115 @@ COMMON_PASSWORDS = [
     "thomas", "jennifer", "michelle", "amanda", "melissa", "jessica",
 ]
 
+# Indian names
+INDIAN_FIRST_NAMES = [
+    "aakash", "aarav", "abhishek", "aditya", "ajay", "akash", "aman", "amit",
+    "anil", "ankit", "arjun", "arun", "ashish", "atul", "avinash", "bharat",
+    "chaitanya", "deepak", "dhruv", "ganesh", "girish", "harish", "harsh",
+    "jayesh", "karan", "kunal", "manish", "mayank", "mohan", "naveen", "neeraj",
+    "nikhil", "nitin", "pankaj", "pradeep", "prakash", "prashant", "rahul",
+    "rajesh", "rakesh", "ramesh", "ravinder", "rohit", "sachin", "sandeep",
+    "sanjay", "satish", "shivam", "siddharth", "sunil", "suresh", "tarun",
+    "ujjwal", "varun", "vikas", "vinit", "vipul", "vishal", "yash", "yogesh",
+    "aarti", "aditi", "anita", "anjali", "ankita", "anushka", "deepika",
+    "divya", "geeta", "jyoti", "kajal", "kanika", "kriti", "meena", "neha",
+    "nidhi", "nikita", "pooja", "priya", "priyanka", "rashmi", "reena",
+    "rhea", "riya", "rohit", "sakshi", "sarita", "shilpa", "shivani",
+    "shruti", "sonal", "sonia", "swati", "tanvi", "varsha", "vandana",
+]
+
+INDIAN_LAST_NAMES = [
+    "sharma", "verma", "gupta", "singh", "kumar", "agarwal", "jain", "yadav",
+    "patel", "shah", "rao", "nair", "menon", "iyer", "reddy", "naidu",
+    "chowdhury", "das", "bose", "chatterjee", "mukherjee", "banerjee",
+    "ghosh", "mitra", "roy", "sengupta", "datta", "pal", "mondal", "saha",
+    "khan", "pathan", "sheikh", "ansari", "qureshi", "siddiqui", "malik",
+    "chaudhary", "chaudhry", "dhillon", "gill", "sandhu", "brar", "sidhu",
+    "dhaliwal", "mann", "grewal", "toor", "bains", "raihan", "hassan",
+]
+
+# Pakistani names
+PAKISTANI_FIRST_NAMES = [
+    "abdullah", "ahmed", "ali", "amir", "arshad", "asad", "asif", "awais",
+    "bilal", "danish", "faizan", "farhan", "hamza", "hassan", "huzaifa",
+    "ibrahim", "imran", "junaid", "kamran", "kashif", "mohsin", "muhammad",
+    "naveed", "osman", "owais", "raheel", "rehan", "saad", "sajid", "salman",
+    "shahid", "shahzad", "tahir", "usman", "waqas", "yasir", "zaid", "zeeshan",
+    "aisha", "alia", "amina", "anam", "ayesha", "bushra", "fatima", "hina",
+    "ira", "mahnoor", "maria", "mehwish", "nida", "rabia", "saba", "sadia",
+    "saira", "samia", "sanam", "sana", "sumaira", "tayyaba", "zara", "zoya",
+]
+
+PAKISTANI_LAST_NAMES = [
+    "khan", "ahmed", "ali", "hussain", "hassan", "malik", "raza", "shaikh",
+    "siddiqui", "qureshi", "ansari", "farooqi", "rizvi", "naqvi", "zaidi",
+    "bukhari", "gilani", "shah", "syed", "abbasi", "chaudhry", "chaudhary",
+    "awan", "rajput", "jutt", "gujjar", "butt", "mirza", "baig", "khan",
+    "pathan", "memon", "soomro", "baloch", "mengal", "bugti", "marri",
+]
+
+# European names
+EUROPEAN_FIRST_NAMES = [
+    "alexander", "andreas", "anton", "benjamin", "christian", "daniel",
+    "david", "elias", "felix", "florian", "gabriel", "henrik", "jakob",
+    "jan", "johannes", "jonas", "julian", "leon", "luca", "lucas", "luis",
+    "marcel", "marco", "martin", "matthias", "max", "maximilian", "michael",
+    "niklas", "noah", "oliver", "paul", "philipp", "raphael", "sebastian",
+    "simon", "stefan", "thomas", "tim", "tobias", "vincent", "alexandra",
+    "anna", "carina", "clara", "elena", "emilia", "emma", "eva", "franziska",
+    "hannah", "johanna", "julia", "laura", "lea", "lena", "lisa", "marie",
+    "maria", "melanie", "mia", "michelle", "nadine", "nina", "paula", "sabrina",
+    "sara", "sarah", "sophia", "sophie", "theresa", "vanessa",
+]
+
+EUROPEAN_LAST_NAMES = [
+    "mueller", "schmidt", "schneider", "fischer", "weber", "meyer", "wagner",
+    "becker", "schulz", "hoffmann", "schaefer", "kocher", "bauer", "richter",
+    "klein", "wolf", "schroeder", "neumann", "schwarz", "zimmermann", "braun",
+    "krueger", "huber", "hartmann", "lange", "schmitt", "werner", "schmitz",
+    "krause", "meier", "lehmann", "schmid", "schulze", "maier", "kohler",
+    "herrmann", "koenig", "walter", "mayer", "huber", "kaiser", "fuchs",
+    "schreiber", "berger", "frank", "keller", "voigt", "schulze", "kuehn",
+    "peters", "hahn", "schubert", "jung", "hofer", "kraus", "martin",
+]
+
+# American names
+AMERICAN_FIRST_NAMES = [
+    "james", "john", "robert", "michael", "william", "david", "richard",
+    "joseph", "thomas", "charles", "christopher", "daniel", "matthew",
+    "anthony", "mark", "donald", "steven", "paul", "andrew", "joshua",
+    "kenneth", "kevin", "brian", "george", "timothy", "ronald", "jason",
+    "edward", "jeffrey", "ryan", "jacob", "gary", "nicholas", "eric",
+    "jonathan", "stephen", "larry", "justin", "scott", "brandon", "benjamin",
+    "samuel", "gregory", "alexander", "patrick", "frank", "raymond", "jack",
+    "dennis", "jerry", "tyler", "aaron", "jose", "adam", "nathan", "henry",
+    "zachary", "douglas", "peter", "kyle", "noah", "alan", "ethan", "jeremy",
+    "mary", "patricia", "jennifer", "linda", "elizabeth", "barbara", "susan",
+    "jessica", "sarah", "karen", "nancy", "lisa", "betty", "margaret",
+    "sandra", "ashley", "kimberly", "emily", "donna", "michelle", "carol",
+    "amanda", "melissa", "deborah", "stephanie", "rebecca", "laura", "sharon",
+    "cynthia", "kathleen", "amy", "angela", "shirley", "anna", "brenda",
+    "pamela", "nicole", "katherine", "samantha", "christine", "emily", "catherine",
+]
+
+AMERICAN_LAST_NAMES = [
+    "smith", "johnson", "williams", "brown", "jones", "garcia", "miller",
+    "davis", "rodriguez", "martinez", "hernandez", "lopez", "gonzalez",
+    "wilson", "anderson", "thomas", "taylor", "moore", "jackson", "martin",
+    "lee", "perez", "thompson", "white", "harris", "sanchez", "clark",
+    "ramirez", "lewis", "robinson", "walker", "young", "allen", "king",
+    "wright", "scott", "torres", "nguyen", "hill", "flores", "green",
+    "adams", "nelson", "baker", "hall", "rivera", "campbell", "mitchell",
+    "carter", "roberts", "gomez", "phillips", "evans", "turner", "diaz",
+    "parker", "cruz", "edwards", "collins", "reyes", "stewart", "morris",
+    "morales", "murphy", "cook", "rogers", "gutierrez", "ortiz", "morgan",
+    "cooper", "peterson", "bailey", "reed", "kelly", "howard", "ramos",
+    "kim", "cox", "ward", "richardson", "watson", "brooks", "chavez",
+    "wood", "james", "bennett", "gray", "mendoza", "ruiz", "hughes",
+    "price", "alvarez", "castillo", "sanders", "patel", "myers", "long",
+    "ross", "foster", "jimenez",
+]
+
 
 def generate_alphanumeric(length):
     """Generate a random alphanumeric string of specified length."""
@@ -456,6 +565,212 @@ def generate_portal_url():
     return f"{protocol}://{ip}:{port}{path}"
 
 
+def generate_name_pair(name_type, key_length=None, value_length=None):
+    """Generate name-based key:value pairs from different regions."""
+    if name_type == 'indian':
+        first_names = INDIAN_FIRST_NAMES
+        last_names = INDIAN_LAST_NAMES
+    elif name_type == 'pakistani':
+        first_names = PAKISTANI_FIRST_NAMES
+        last_names = PAKISTANI_LAST_NAMES
+    elif name_type == 'european':
+        first_names = EUROPEAN_FIRST_NAMES
+        last_names = EUROPEAN_LAST_NAMES
+    elif name_type == 'american':
+        first_names = AMERICAN_FIRST_NAMES
+        last_names = AMERICAN_LAST_NAMES
+    else:
+        first_names = FIRST_NAMES
+        last_names = LAST_NAMES
+    
+    first = random.choice(first_names).capitalize()
+    last = random.choice(last_names).capitalize()
+    
+    # Add number suffix sometimes
+    if random.random() < 0.7:
+        num = str(random.randint(1, 9999))
+    else:
+        num = ""
+    
+    patterns = [
+        f"{first}{last}{num}",
+        f"{first}.{last}{num}",
+        f"{first}_{last}{num}",
+        f"{first}{num}{last}",
+        f"{last}{first}{num}",
+        f"{first[0]}{last}{num}",
+        f"{first}{last[0]}{num}",
+    ]
+    
+    key = random.choice(patterns)
+    
+    # Generate value (could be password, another name, etc.)
+    if value_length:
+        value = generate_alphanumeric(value_length)
+    else:
+        # Generate another name as value
+        first2 = random.choice(first_names).capitalize()
+        last2 = random.choice(last_names).capitalize()
+        num2 = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
+        value = random.choice([
+            f"{first2}{last2}{num2}",
+            f"{first2}.{last2}{num2}",
+            f"{first2}_{last2}{num2}",
+        ])
+    
+    return f"{key}:{value}"
+
+
+def generate_name_password_pair(name_type, key_length=None, value_length=None):
+    """Generate name:password pairs from different regions."""
+    if name_type == 'indian':
+        first_names = INDIAN_FIRST_NAMES
+        last_names = INDIAN_LAST_NAMES
+    elif name_type == 'pakistani':
+        first_names = PAKISTANI_FIRST_NAMES
+        last_names = PAKISTANI_LAST_NAMES
+    elif name_type == 'european':
+        first_names = EUROPEAN_FIRST_NAMES
+        last_names = EUROPEAN_LAST_NAMES
+    elif name_type == 'american':
+        first_names = AMERICAN_FIRST_NAMES
+        last_names = AMERICAN_LAST_NAMES
+    else:
+        first_names = FIRST_NAMES
+        last_names = LAST_NAMES
+    
+    first = random.choice(first_names).capitalize()
+    last = random.choice(last_names).capitalize()
+    
+    # Add number suffix sometimes
+    if random.random() < 0.7:
+        num = str(random.randint(1, 9999))
+    else:
+        num = ""
+    
+    patterns = [
+        f"{first}{last}{num}",
+        f"{first}.{last}{num}",
+        f"{first}_{last}{num}",
+        f"{first}{num}{last}",
+        f"{last}{first}{num}",
+        f"{first[0]}{last}{num}",
+        f"{first}{last[0]}{num}",
+    ]
+    
+    key = random.choice(patterns)
+    
+    # Generate password
+    if value_length:
+        pwd = generate_alphanumeric(value_length)
+    else:
+        pwd = generate_password()
+    
+    return f"{key}:{pwd}"
+
+
+def generate_firstname_only_pair(name_type, key_length=None, value_length=None):
+    """Generate first-name-only variations as key:value pairs."""
+    if name_type == 'indian':
+        first_names = INDIAN_FIRST_NAMES
+    elif name_type == 'pakistani':
+        first_names = PAKISTANI_FIRST_NAMES
+    elif name_type == 'european':
+        first_names = EUROPEAN_FIRST_NAMES
+    elif name_type == 'american':
+        first_names = AMERICAN_FIRST_NAMES
+    else:
+        first_names = FIRST_NAMES
+    
+    # Generate first name as base
+    first1 = random.choice(first_names).capitalize()
+    first2 = random.choice(first_names).capitalize()
+    
+    # Number suffixes
+    num1 = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
+    num2 = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
+    
+    # First name only patterns
+    patterns = [
+        f"{first1}{num1}",
+        f"{first1}{num1}{first1[:3].lower()}",
+        f"{first1.lower()}{num1}",
+        f"{first1[0].lower()}{first1[1:]}{num1}",
+        f"{first1}_{num1}",
+        f"{first1}.{num1}",
+        f"{first1}{num1}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
+    ]
+    
+    key = random.choice(patterns)
+    
+    if value_length:
+        value = generate_alphanumeric(value_length)
+    else:
+        # Generate another first name variation as value
+        value = random.choice([
+            f"{first2}{num2}",
+            f"{first2}{num2}{first2[:3].lower()}",
+            f"{first2.lower()}{num2}",
+            f"{first2[0].lower()}{first2[1:]}{num2}",
+            f"{first2}_{num2}",
+            f"{first2}.{num2}",
+        ])
+    
+    return f"{key}:{value}"
+
+
+def generate_firstname_password_pair(name_type, key_length=None, value_length=None):
+    """Generate first-name-only variations as key:password pairs."""
+    if name_type == 'indian':
+        first_names = INDIAN_FIRST_NAMES
+    elif name_type == 'pakistani':
+        first_names = PAKISTANI_FIRST_NAMES
+    elif name_type == 'european':
+        first_names = EUROPEAN_FIRST_NAMES
+    elif name_type == 'american':
+        first_names = AMERICAN_FIRST_NAMES
+    else:
+        first_names = FIRST_NAMES
+    
+    # Generate first name as base
+    first = random.choice(first_names).capitalize()
+    
+    # Number suffix
+    num = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
+    
+    # First name only patterns
+    patterns = [
+        f"{first}{num}",
+        f"{first}{num}{first[:3].lower()}",
+        f"{first.lower()}{num}",
+        f"{first[0].lower()}{first[1:]}{num}",
+        f"{first}_{num}",
+        f"{first}.{num}",
+        f"{first}{num}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
+    ]
+    
+    key = random.choice(patterns)
+    
+    # Generate password
+    if value_length:
+        pwd = generate_alphanumeric(value_length)
+    else:
+        pwd = generate_password()
+    
+    return f"{key}:{pwd}"
+
+
+def fetch_names_from_internet():
+    """Placeholder for fetching names from internet APIs.
+    Currently uses built-in lists. Can be extended to fetch from:
+    - https://api.genderize.io/
+    - https://api.nationalize.io/
+    - https://randomuser.me/api/
+    - Wikipedia name lists
+    """
+    pass
+
+
 def get_user_input():
     """Get all required inputs from user."""
     print("=== Combo List Generator ===\n")
@@ -514,15 +829,15 @@ def get_user_input():
     
     # Type of pair
     print("\nSelect pair type:")
-    print("1. email:password (random email:pass combos)")
-    print("2. username:password (random user:pass combos)")
-    print("3. key:value (different) - Random alphanumeric")
-    print("4. key:key (same) - Random alphanumeric")
-    print("5. key:value (different) - Random numeric only")
-    print("6. key:key (same) - Random numeric only")
-    print("7. Known IPTV portal defaults (admin:admin, mag:mag, etc.)")
-    print("8. MAC:MAC pairs (MAG/STB device MAC addresses)")
-    print("9. MAC:PIN pairs (MAC with common IPTV PIN codes)")
+    print("1.  email:password (random email:pass combos)")
+    print("2.  username:password (random user:pass combos)")
+    print("3.  key:value (different) - Random alphanumeric")
+    print("4.  key:key (same) - Random alphanumeric")
+    print("5.  key:value (different) - Random numeric only")
+    print("6.  key:key (same) - Random numeric only")
+    print("7.  Known IPTV portal defaults (admin:admin, mag:mag, etc.)")
+    print("8.  MAC:MAC pairs (MAG/STB device MAC addresses)")
+    print("9.  MAC:PIN pairs (MAC with common IPTV PIN codes)")
     print("10. MAC:PortalURL (MAC with portal URL)")
     print("11. MAC:User:Pass (MAC with portal credentials)")
     print("12. Portal User:Pass (IPTV panel login combos)")
@@ -531,11 +846,27 @@ def get_user_input():
     print("15. MAC addresses only (one per line, custom prefix)")
     print("16. Alphanumeric key : Numeric value (different lengths)")
     print("17. Numeric key : Alphanumeric value (different lengths)")
+    print("18. Indian names : names (e.g., RahulSharma123:AnitaPatel456)")
+    print("19. Pakistani names : names (e.g., AliKhan456:FatimaAli789)")
+    print("20. European names : names (e.g., HansMueller789:AnnaSchmidt123)")
+    print("21. American names : names (e.g., JohnSmith999:EmilyJohnson456)")
+    print("22. Indian names : passwords (e.g., RahulSharma123:Pass1234)")
+    print("23. Pakistani names : passwords (e.g., AliKhan456:Pass4567)")
+    print("24. European names : passwords (e.g., HansMueller789:Pass7890)")
+    print("25. American names : passwords (e.g., JohnSmith999:Pass9999)")
+    print("26. Indian first names only : names (variations)")
+    print("27. Pakistani first names only : names (variations)")
+    print("28. European first names only : names (variations)")
+    print("29. American first names only : names (variations)")
+    print("30. Indian first names only : passwords (variations)")
+    print("31. Pakistani first names only : passwords (variations)")
+    print("32. European first names only : passwords (variations)")
+    print("33. American first names only : passwords (variations)")
     while True:
-        pair_type = input("Enter choice (1-17): ").strip()
-        if pair_type in [str(i) for i in range(1, 18)]:
+        pair_type = input("Enter choice (1-33): ").strip()
+        if pair_type in [str(i) for i in range(1, 34)]:
             break
-        print("Invalid choice. Enter 1-17.")
+        print("Invalid choice. Enter 1-33.")
     
     # Threading option for large counts
     use_threads = False
@@ -704,6 +1035,310 @@ def generate_single(args):
         key = ''.join(local_random.choice(string.digits) for _ in range(key_length))
         value = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
         return f"{key}:{value}"
+    elif pair_type == '18':
+        # Indian names : names
+        first_names = INDIAN_FIRST_NAMES
+        last_names = INDIAN_LAST_NAMES
+        first1 = local_random.choice(first_names).capitalize()
+        last1 = local_random.choice(last_names).capitalize()
+        first2 = local_random.choice(first_names).capitalize()
+        last2 = local_random.choice(last_names).capitalize()
+        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first1}{last1}{num1}",
+            f"{first1}.{last1}{num1}",
+            f"{first1}_{last1}{num1}",
+        ])
+        value = local_random.choice([
+            f"{first2}{last2}{num2}",
+            f"{first2}.{last2}{num2}",
+            f"{first2}_{last2}{num2}",
+        ])
+        return f"{key}:{value}"
+    elif pair_type == '19':
+        # Pakistani names : names
+        first_names = PAKISTANI_FIRST_NAMES
+        last_names = PAKISTANI_LAST_NAMES
+        first1 = local_random.choice(first_names).capitalize()
+        last1 = local_random.choice(last_names).capitalize()
+        first2 = local_random.choice(first_names).capitalize()
+        last2 = local_random.choice(last_names).capitalize()
+        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first1}{last1}{num1}",
+            f"{first1}.{last1}{num1}",
+            f"{first1}_{last1}{num1}",
+        ])
+        value = local_random.choice([
+            f"{first2}{last2}{num2}",
+            f"{first2}.{last2}{num2}",
+            f"{first2}_{last2}{num2}",
+        ])
+        return f"{key}:{value}"
+    elif pair_type == '20':
+        # European names : names
+        first_names = EUROPEAN_FIRST_NAMES
+        last_names = EUROPEAN_LAST_NAMES
+        first1 = local_random.choice(first_names).capitalize()
+        last1 = local_random.choice(last_names).capitalize()
+        first2 = local_random.choice(first_names).capitalize()
+        last2 = local_random.choice(last_names).capitalize()
+        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first1}{last1}{num1}",
+            f"{first1}.{last1}{num1}",
+            f"{first1}_{last1}{num1}",
+        ])
+        value = local_random.choice([
+            f"{first2}{last2}{num2}",
+            f"{first2}.{last2}{num2}",
+            f"{first2}_{last2}{num2}",
+        ])
+        return f"{key}:{value}"
+    elif pair_type == '21':
+        # American names : names
+        first_names = AMERICAN_FIRST_NAMES
+        last_names = AMERICAN_LAST_NAMES
+        first1 = local_random.choice(first_names).capitalize()
+        last1 = local_random.choice(last_names).capitalize()
+        first2 = local_random.choice(first_names).capitalize()
+        last2 = local_random.choice(last_names).capitalize()
+        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first1}{last1}{num1}",
+            f"{first1}.{last1}{num1}",
+            f"{first1}_{last1}{num1}",
+        ])
+        value = local_random.choice([
+            f"{first2}{last2}{num2}",
+            f"{first2}.{last2}{num2}",
+            f"{first2}_{last2}{num2}",
+        ])
+        return f"{key}:{value}"
+    elif pair_type == '22':
+        # Indian names : passwords
+        first_names = INDIAN_FIRST_NAMES
+        last_names = INDIAN_LAST_NAMES
+        first = local_random.choice(first_names).capitalize()
+        last = local_random.choice(last_names).capitalize()
+        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first}{last}{num}",
+            f"{first}.{last}{num}",
+            f"{first}_{last}{num}",
+        ])
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{pwd}"
+    elif pair_type == '23':
+        # Pakistani names : passwords
+        first_names = PAKISTANI_FIRST_NAMES
+        last_names = PAKISTANI_LAST_NAMES
+        first = local_random.choice(first_names).capitalize()
+        last = local_random.choice(last_names).capitalize()
+        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first}{last}{num}",
+            f"{first}.{last}{num}",
+            f"{first}_{last}{num}",
+        ])
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{pwd}"
+    elif pair_type == '24':
+        # European names : passwords
+        first_names = EUROPEAN_FIRST_NAMES
+        last_names = EUROPEAN_LAST_NAMES
+        first = local_random.choice(first_names).capitalize()
+        last = local_random.choice(last_names).capitalize()
+        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first}{last}{num}",
+            f"{first}.{last}{num}",
+            f"{first}_{last}{num}",
+        ])
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{pwd}"
+    elif pair_type == '25':
+        # American names : passwords
+        first_names = AMERICAN_FIRST_NAMES
+        last_names = AMERICAN_LAST_NAMES
+        first = local_random.choice(first_names).capitalize()
+        last = local_random.choice(last_names).capitalize()
+        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first}{last}{num}",
+            f"{first}.{last}{num}",
+            f"{first}_{last}{num}",
+        ])
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{pwd}"
+    elif pair_type == '26':
+        # Indian first names only : names (variations)
+        first_names = INDIAN_FIRST_NAMES
+        first1 = local_random.choice(first_names).capitalize()
+        first2 = local_random.choice(first_names).capitalize()
+        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first1}{num1}",
+            f"{first1}{num1}{first1[:3].lower()}",
+            f"{first1.lower()}{num1}",
+            f"{first1[0].lower()}{first1[1:]}{num1}",
+            f"{first1}_{num1}",
+            f"{first1}.{num1}",
+            f"{first1}{num1}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
+        ])
+        value = local_random.choice([
+            f"{first2}{num2}",
+            f"{first2}{num2}{first2[:3].lower()}",
+            f"{first2.lower()}{num2}",
+            f"{first2[0].lower()}{first2[1:]}{num2}",
+            f"{first2}_{num2}",
+            f"{first2}.{num2}",
+        ])
+        return f"{key}:{value}"
+    elif pair_type == '27':
+        # Pakistani first names only : names (variations)
+        first_names = PAKISTANI_FIRST_NAMES
+        first1 = local_random.choice(first_names).capitalize()
+        first2 = local_random.choice(first_names).capitalize()
+        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first1}{num1}",
+            f"{first1}{num1}{first1[:3].lower()}",
+            f"{first1.lower()}{num1}",
+            f"{first1[0].lower()}{first1[1:]}{num1}",
+            f"{first1}_{num1}",
+            f"{first1}.{num1}",
+            f"{first1}{num1}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
+        ])
+        value = local_random.choice([
+            f"{first2}{num2}",
+            f"{first2}{num2}{first2[:3].lower()}",
+            f"{first2.lower()}{num2}",
+            f"{first2[0].lower()}{first2[1:]}{num2}",
+            f"{first2}_{num2}",
+            f"{first2}.{num2}",
+        ])
+        return f"{key}:{value}"
+    elif pair_type == '28':
+        # European first names only : names (variations)
+        first_names = EUROPEAN_FIRST_NAMES
+        first1 = local_random.choice(first_names).capitalize()
+        first2 = local_random.choice(first_names).capitalize()
+        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first1}{num1}",
+            f"{first1}{num1}{first1[:3].lower()}",
+            f"{first1.lower()}{num1}",
+            f"{first1[0].lower()}{first1[1:]}{num1}",
+            f"{first1}_{num1}",
+            f"{first1}.{num1}",
+            f"{first1}{num1}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
+        ])
+        value = local_random.choice([
+            f"{first2}{num2}",
+            f"{first2}{num2}{first2[:3].lower()}",
+            f"{first2.lower()}{num2}",
+            f"{first2[0].lower()}{first2[1:]}{num2}",
+            f"{first2}_{num2}",
+            f"{first2}.{num2}",
+        ])
+        return f"{key}:{value}"
+    elif pair_type == '29':
+        # American first names only : names (variations)
+        first_names = AMERICAN_FIRST_NAMES
+        first1 = local_random.choice(first_names).capitalize()
+        first2 = local_random.choice(first_names).capitalize()
+        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first1}{num1}",
+            f"{first1}{num1}{first1[:3].lower()}",
+            f"{first1.lower()}{num1}",
+            f"{first1[0].lower()}{first1[1:]}{num1}",
+            f"{first1}_{num1}",
+            f"{first1}.{num1}",
+            f"{first1}{num1}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
+        ])
+        value = local_random.choice([
+            f"{first2}{num2}",
+            f"{first2}{num2}{first2[:3].lower()}",
+            f"{first2.lower()}{num2}",
+            f"{first2[0].lower()}{first2[1:]}{num2}",
+            f"{first2}_{num2}",
+            f"{first2}.{num2}",
+        ])
+        return f"{key}:{value}"
+    elif pair_type == '30':
+        # Indian first names only : passwords (variations)
+        first_names = INDIAN_FIRST_NAMES
+        first = local_random.choice(first_names).capitalize()
+        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first}{num}",
+            f"{first}{num}{first[:3].lower()}",
+            f"{first.lower()}{num}",
+            f"{first[0].lower()}{first[1:]}{num}",
+            f"{first}_{num}",
+            f"{first}.{num}",
+            f"{first}{num}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
+        ])
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{pwd}"
+    elif pair_type == '31':
+        # Pakistani first names only : passwords (variations)
+        first_names = PAKISTANI_FIRST_NAMES
+        first = local_random.choice(first_names).capitalize()
+        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first}{num}",
+            f"{first}{num}{first[:3].lower()}",
+            f"{first.lower()}{num}",
+            f"{first[0].lower()}{first[1:]}{num}",
+            f"{first}_{num}",
+            f"{first}.{num}",
+            f"{first}{num}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
+        ])
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{pwd}"
+    elif pair_type == '32':
+        # European first names only : passwords (variations)
+        first_names = EUROPEAN_FIRST_NAMES
+        first = local_random.choice(first_names).capitalize()
+        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first}{num}",
+            f"{first}{num}{first[:3].lower()}",
+            f"{first.lower()}{num}",
+            f"{first[0].lower()}{first[1:]}{num}",
+            f"{first}_{num}",
+            f"{first}.{num}",
+            f"{first}{num}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
+        ])
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{pwd}"
+    elif pair_type == '33':
+        # American first names only : passwords (variations)
+        first_names = AMERICAN_FIRST_NAMES
+        first = local_random.choice(first_names).capitalize()
+        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([
+            f"{first}{num}",
+            f"{first}{num}{first[:3].lower()}",
+            f"{first.lower()}{num}",
+            f"{first[0].lower()}{first[1:]}{num}",
+            f"{first}_{num}",
+            f"{first}.{num}",
+            f"{first}{num}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
+        ])
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{pwd}"
     return ""
 
 
@@ -934,6 +1569,202 @@ def generate_combos_sequential(count, key_length, value_length, pair_type):
             combos.append(f"{key}:{value}")
             update_progress(i)
     
+    elif pair_type == '18':
+        # Indian names : names
+        type_label = "NAMES"
+        pair_label = "INDIAN_NAMES"
+        for i in range(count):
+            combo = generate_name_pair('indian', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '19':
+        # Pakistani names : names
+        type_label = "NAMES"
+        pair_label = "PAKISTANI_NAMES"
+        for i in range(count):
+            combo = generate_name_pair('pakistani', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '20':
+        # European names : names
+        type_label = "NAMES"
+        pair_label = "EUROPEAN_NAMES"
+        for i in range(count):
+            combo = generate_name_pair('european', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '21':
+        # American names : names
+        type_label = "NAMES"
+        pair_label = "AMERICAN_NAMES"
+        for i in range(count):
+            combo = generate_name_pair('american', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '22':
+        # Indian names : passwords
+        type_label = "NAMES"
+        pair_label = "INDIAN_NAME_PASS"
+        for i in range(count):
+            combo = generate_name_password_pair('indian', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '23':
+        # Pakistani names : passwords
+        type_label = "NAMES"
+        pair_label = "PAKISTANI_NAME_PASS"
+        for i in range(count):
+            combo = generate_name_password_pair('pakistani', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '24':
+        # European names : passwords
+        type_label = "NAMES"
+        pair_label = "EUROPEAN_NAME_PASS"
+        for i in range(count):
+            combo = generate_name_password_pair('european', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '25':
+        # American names : passwords
+        type_label = "NAMES"
+        pair_label = "AMERICAN_NAME_PASS"
+        for i in range(count):
+            combo = generate_name_password_pair('american', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '26':
+        # Indian first names only : names
+        type_label = "NAMES"
+        pair_label = "INDIAN_FIRSTONLY_NAMES"
+        for i in range(count):
+            combo = generate_firstname_only_pair('indian', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '27':
+        # Pakistani first names only : names
+        type_label = "NAMES"
+        pair_label = "PAKISTANI_FIRSTONLY_NAMES"
+        for i in range(count):
+            combo = generate_firstname_only_pair('pakistani', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '28':
+        # European first names only : names
+        type_label = "NAMES"
+        pair_label = "EUROPEAN_FIRSTONLY_NAMES"
+        for i in range(count):
+            combo = generate_firstname_only_pair('european', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '29':
+        # American first names only : names
+        type_label = "NAMES"
+        pair_label = "AMERICAN_FIRSTONLY_NAMES"
+        for i in range(count):
+            combo = generate_firstname_only_pair('american', key_length, value_length)
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '30':
+        # Indian first names only : passwords
+        type_label = "NAMES"
+        pair_label = "INDIAN_FIRSTONLY_PASS"
+        for i in range(count):
+            first_names = INDIAN_FIRST_NAMES
+            first = random.choice(first_names).capitalize()
+            num = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
+            patterns = [
+                f"{first}{num}",
+                f"{first}{num}{first[:3].lower()}",
+                f"{first.lower()}{num}",
+                f"{first[0].lower()}{first[1:]}{num}",
+                f"{first}_{num}",
+                f"{first}.{num}",
+                f"{first}{num}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
+            ]
+            key = random.choice(patterns)
+            pwd = generate_alphanumeric(value_length) if value_length else generate_password()
+            combos.append(f"{key}:{pwd}")
+            update_progress(i)
+    
+    elif pair_type == '31':
+        # Pakistani first names only : passwords
+        type_label = "NAMES"
+        pair_label = "PAKISTANI_FIRSTONLY_PASS"
+        for i in range(count):
+            first_names = PAKISTANI_FIRST_NAMES
+            first = random.choice(first_names).capitalize()
+            num = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
+            patterns = [
+                f"{first}{num}",
+                f"{first}{num}{first[:3].lower()}",
+                f"{first.lower()}{num}",
+                f"{first[0].lower()}{first[1:]}{num}",
+                f"{first}_{num}",
+                f"{first}.{num}",
+                f"{first}{num}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
+            ]
+            key = random.choice(patterns)
+            pwd = generate_alphanumeric(value_length) if value_length else generate_password()
+            combos.append(f"{key}:{pwd}")
+            update_progress(i)
+    
+    elif pair_type == '32':
+        # European first names only : passwords
+        type_label = "NAMES"
+        pair_label = "EUROPEAN_FIRSTONLY_PASS"
+        for i in range(count):
+            first_names = EUROPEAN_FIRST_NAMES
+            first = random.choice(first_names).capitalize()
+            num = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
+            patterns = [
+                f"{first}{num}",
+                f"{first}{num}{first[:3].lower()}",
+                f"{first.lower()}{num}",
+                f"{first[0].lower()}{first[1:]}{num}",
+                f"{first}_{num}",
+                f"{first}.{num}",
+                f"{first}{num}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
+            ]
+            key = random.choice(patterns)
+            pwd = generate_alphanumeric(value_length) if value_length else generate_password()
+            combos.append(f"{key}:{pwd}")
+            update_progress(i)
+    
+    elif pair_type == '33':
+        # American first names only : passwords
+        type_label = "NAMES"
+        pair_label = "AMERICAN_FIRSTONLY_PASS"
+        for i in range(count):
+            first_names = AMERICAN_FIRST_NAMES
+            first = random.choice(first_names).capitalize()
+            num = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
+            patterns = [
+                f"{first}{num}",
+                f"{first}{num}{first[:3].lower()}",
+                f"{first.lower()}{num}",
+                f"{first[0].lower()}{first[1:]}{num}",
+                f"{first}_{num}",
+                f"{first}.{num}",
+                f"{first}{num}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
+            ]
+            key = random.choice(patterns)
+            pwd = generate_alphanumeric(value_length) if value_length else generate_password()
+            combos.append(f"{key}:{pwd}")
+            update_progress(i)
+    
     sys.stdout.write('\n')
     sys.stdout.flush()
     return combos, type_label, pair_label
@@ -993,6 +1824,22 @@ def main():
                 '15': ('IPTV', 'MACONLY'),
                 '16': ('MIXED', 'ALPHANUM_NUMERIC'),
                 '17': ('MIXED', 'NUMERIC_ALPHANUM'),
+                '18': ('NAMES', 'INDIAN_NAMES'),
+                '19': ('NAMES', 'PAKISTANI_NAMES'),
+                '20': ('NAMES', 'EUROPEAN_NAMES'),
+                '21': ('NAMES', 'AMERICAN_NAMES'),
+                '22': ('NAMES', 'INDIAN_PASS'),
+                '23': ('NAMES', 'PAKISTANI_PASS'),
+                '24': ('NAMES', 'EUROPEAN_PASS'),
+                '25': ('NAMES', 'AMERICAN_PASS'),
+                '26': ('NAMES', 'INDIAN_FIRSTONLY_NAMES'),
+                '27': ('NAMES', 'PAKISTANI_FIRSTONLY_NAMES'),
+                '28': ('NAMES', 'EUROPEAN_FIRSTONLY_NAMES'),
+                '29': ('NAMES', 'AMERICAN_FIRSTONLY_NAMES'),
+                '30': ('NAMES', 'INDIAN_FIRSTONLY_PASS'),
+                '31': ('NAMES', 'PAKISTANI_FIRSTONLY_PASS'),
+                '32': ('NAMES', 'EUROPEAN_FIRSTONLY_PASS'),
+                '33': ('NAMES', 'AMERICAN_FIRSTONLY_PASS'),
             }
             type_label, pair_label = type_labels.get(pair_type, ('UNKNOWN', 'UNKNOWN'))
         else:
