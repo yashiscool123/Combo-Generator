@@ -19,33 +19,36 @@ including IPTV, account testing, and security research.
 
 FEATURES:
 ---------
-1. Multiple Combo Types (17 total):
-   - email:password (random email:pass combos)
-   - username:password (random user:pass combos)
-   - key:value (different) - Random alphanumeric
-   - key:key (same) - Random alphanumeric
-   - key:value (different) - Random numeric only
-   - key:key (same) - Random numeric only
+1. Multiple Combo Types (20 total):
+   - Key:Value (different) - Random alphanumeric
+   - Key:Key (same) - Random alphanumeric
+   - Key:Value (different) - Random numeric only
+   - Key:Key (same) - Random numeric only
+   - Mixed Key:Value - Alphanumeric Key : Numeric Value (separate lengths)
+   - Mixed Key:Value - Numeric Key : Alphanumeric Value (separate lengths)
    - Known IPTV portal defaults (admin:admin, mag:mag, etc.)
-   - MAC:MAC pairs (MAG/STB device MAC addresses)
-   - MAC:PIN pairs (MAC with common IPTV PIN codes)
-   - MAC:PortalURL (MAC with portal URL)
-   - MAC:User:Pass (MAC with portal credentials)
+   - MAC Address pairs (MAC:MAC, MAC:PIN, MAC:Portal, MAC:User:Pass)
    - Portal User:Pass (IPTV panel login combos)
    - MAC:M3U_URL (MAC with m3u playlist URL)
-   - User:Pass@URL (Xtream Codes format: user:pass@url)
+   - Xtream Codes URL (user:pass@url format)
+   - Server:User:Pass:Expire (multi-line server format)
+   - M3U Plus URL (direct playlist URL)
+   - Name-based Key:Value (Indian/Pakistani/European/American names)
+   - Numeric patterns (same, similar, from samples)
    - MAC addresses only (one per line, custom prefix)
-   - Alphanumeric Key : Numeric Value (separate lengths)
-   - Numeric Key : Alphanumeric Value (separate lengths)
+   - Email:Password (random email:pass combos)
+   - Username:Password (random alphanumeric user:pass)
+   - Name:name@separator (two names with 1-3 char separator)
+   - Number:number@separator (two numbers with 1-3 char separator)
 
 2. Flexible Length Options:
    - Same length for key and value
    - Separate custom lengths for key and value
-   - NEW: Alphanumeric key with numeric value (different lengths)
-   - NEW: Numeric key with alphanumeric value (different lengths)
+   - Alphanumeric key with numeric value (different lengths)
+   - Numeric key with alphanumeric value (different lengths)
 
 3. Multi-threading Support:
-   - Parallel generation for large batches (1000+ combos)
+   - Parallel generation for large batches (100+ combos)
    - Configurable thread count
    - Progress tracking with ETA
 
@@ -54,8 +57,14 @@ FEATURES:
    - Common portal default credentials
    - Common PIN codes for parental locks
    - Portal paths and ports from real deployments
+   - Real server domains (opplex.ch, opplex.tv)
+   - Real username patterns from samples
 
-5. Output:
+5. Security Features:
+   - Safe character set only: alphanumeric + !@#$%
+   - Excludes problematic chars: ', ", ^, ~, `, +, *, <, >, /, \, ?, (, ), |, ;, _, -, =
+
+6. Output:
    - Auto-named files: YS_COMBO_[TYPE]_[PAIR]_[LENGTH]_[TIMESTAMP].txt
    - Different lengths: YS_COMBO_[TYPE]_[PAIR]_K{key_len}_V{val_len}_[TIMESTAMP].txt
    - On Android/Termux: Saved to /sdcard/combo/ folder
@@ -105,6 +114,10 @@ IPTV_MAC_PREFIXES = [
     "00:1B:79",  # Generic STB
     "00:1C:79",  # Generic STB
 ]
+
+# Safe characters for passwords/values (excluding problematic: ', ", ^, ~, `, +, *, <, >, /, \, ?, (, ), |, ;, _, -, =)
+SAFE_CHARS = string.ascii_letters + string.digits + "!@#$%"
+SAFE_SYMBOLS = "!@#$%"
 
 # Common IPTV portal default credentials (username:password) from real hits
 IPTV_PORTAL_DEFAULTS = [
@@ -250,6 +263,69 @@ IPTV_PORTAL_DEFAULTS = [
     ("xciptv", "123456"),
     ("play", "live"),
     ("play", "live.php"),
+]
+
+# Common IPTV server domains from sample files
+IPTV_SERVER_DOMAINS = [
+    "opplex.ch",
+    "opplex.tv",
+    "opplex.ch:8080",
+    "opplex.tv:8080",
+]
+
+# Common IPTV portal paths for Xtream Codes
+IPTV_XTREAM_PATHS = [
+    "/get.php",
+    "/player_api.php",
+    "/api/",
+]
+
+# Numeric patterns from sample files (repeating digits, patterns)
+NUMERIC_PATTERNS = [
+    "101010", "103518", "111011", "111444", "111222", "112244",
+    "112200", "115522", "123412", "123632", "116091", "116680",
+    "124090", "131519", "141888", "143251", "141516", "147123",
+    "147777", "147147", "144155", "151191", "157890", "157389",
+    "173468", "176119", "182636", "194632", "202020", "222233",
+    "232312", "232399", "231023", "233233", "245400", "252563",
+    "263263", "261232", "300003", "308104", "300001", "310049",
+    "333311", "333344",
+]
+
+# Common username prefixes/suffixes from sample files
+USERNAME_PREFIXES = [
+    "", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+    "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+]
+USERNAME_SUFFIXES = [
+    "", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
+    "12", "123", "1234", "2023", "2024", "2025", "2026",
+    "admin", "user", "test", "demo", "iptv", "tv", "vod",
+]
+
+# Common password suffixes (for username+suffix patterns)
+PASSWORD_SUFFIXES = [
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
+    "12", "123", "1234", "12345", "123456",
+    "321", "4321", "987", "9876", "98765",
+    "111", "222", "333", "444", "555", "666", "777", "888", "999", "000",
+    "admin", "pass", "password", "pwd", "secret",
+    "2023", "2024", "2025", "2026", "2027",
+]
+
+# Common name-based username patterns from samples (waleed, haidernawaz, irshad6833, etc.)
+NAME_BASED_USERNAMES = [
+    "waleed", "haidernawaz", "irshad6833", "imtiaz1212", "farhad64",
+    "dilawar300", "parvez654", "adnan8439", "asad3107043",
+    "anu7889", "khan", "ahmed", "ali", "hassan", "hussain",
+    "mohammad", "muhammad", "abdullah", "omar", "usman",
+    "bilal", "hamza", "zaid", "rayan", "ayan", "rehan",
+    "saad", "danish", "faizan", "farhan", "kashif", "imran",
+    "nawaz", "shahid", "shahzad", "tahir", "waqas", "yasir",
+    "zeeshan", "aisha", "alia", "amina", "ayesha", "fatima",
+    "hina", "mahnoor", "maria", "mehwish", "nida", "rabia",
+    "saba", "sadia", "saira", "samia", "sanam", "sana",
+    "sumaira", "tayyaba", "zara", "zoya",
 ]
 
 # Common PIN codes for IPTV parental/adult locks from real files
@@ -545,7 +621,7 @@ def generate_password():
         word = random.choice(FIRST_NAMES + LAST_NAMES).capitalize()
         return word + str(random.randint(100, 9999))
     elif pattern == 6:
-        return random.choice(COMMON_PASSWORDS) + random.choice("!@#$%^&*")
+        return random.choice(COMMON_PASSWORDS) + random.choice(SAFE_SYMBOLS)
     elif pattern == 7:
         return generate_numeric(random.randint(6, 10))
     elif pattern == 8:
@@ -771,6 +847,208 @@ def fetch_names_from_internet():
     pass
 
 
+def generate_numeric_username_password_same(length=None):
+    """Generate numeric username:password with same value (e.g., 232312:232312)."""
+    if length:
+        num = ''.join(random.choice(string.digits) for _ in range(length))
+    else:
+        # Use patterns from sample files or random 6-digit
+        num = random.choice(NUMERIC_PATTERNS) if random.random() < 0.3 else generate_numeric(random.randint(6, 8))
+    return f"{num}:{num}"
+
+
+def generate_numeric_username_password_similar(length=None):
+    """Generate numeric username:password with similar patterns (e.g., 232312:232399)."""
+    if length:
+        base = ''.join(random.choice(string.digits) for _ in range(length))
+    else:
+        base = random.choice(NUMERIC_PATTERNS) if random.random() < 0.5 else generate_numeric(6)
+    
+    # Create similar pattern by modifying last few digits
+    if len(base) >= 4:
+        prefix = base[:-2]
+        suffix1 = base[-2:]
+        suffix2 = f"{random.randint(0, 99):02d}"
+        while suffix2 == suffix1:
+            suffix2 = f"{random.randint(0, 99):02d}"
+        return f"{prefix}{suffix1}:{prefix}{suffix2}"
+    else:
+        return f"{base}:{base}"
+
+
+def generate_name_password_suffix(name_list=None):
+    """Generate username:password where password is username + suffix (e.g., waleed:waleed1)."""
+    if name_list is None:
+        name_list = NAME_BASED_USERNAMES
+    
+    username = random.choice(name_list)
+    # Sometimes add numeric suffix to username
+    if random.random() < 0.5:
+        username = username + generate_numeric(random.randint(2, 4))
+    
+    # Password is username + suffix
+    suffix = random.choice(PASSWORD_SUFFIXES)
+    password = username + suffix
+    
+    return f"{username}:{password}"
+
+
+def generate_xtream_codes_url():
+    """Generate Xtream Codes format URL (user:pass@url or full m3u URL)."""
+    domain = random.choice(IPTV_SERVER_DOMAINS)
+    user = random.choice(NAME_BASED_USERNAMES)
+    if random.random() < 0.5:
+        user = user + generate_numeric(random.randint(2, 4))
+    
+    pwd = user + random.choice(PASSWORD_SUFFIXES)
+    path = random.choice(IPTV_XTREAM_PATHS)
+    
+    if ':' in domain and domain.split(':')[-1].isdigit():
+        # Domain includes port
+        url = f"http://{domain}{path}?username={user}&password={pwd}&type=m3u_plus"
+    else:
+        port = random.choice([80, 8080, 8888, 25461])
+        url = f"http://{domain}:{port}{path}?username={user}&password={pwd}&type=m3u_plus"
+    
+    return f"{user}:{pwd}@{url}"
+
+
+def generate_server_user_pass_expire():
+    """Generate server:username:password:expire format from sample files."""
+    server = random.choice(IPTV_SERVER_DOMAINS)
+    if not server.startswith('http'):
+        server = f"http://{server}"
+    
+    username = random.choice(NAME_BASED_USERNAMES)
+    if random.random() < 0.4:
+        username = username + generate_numeric(random.randint(2, 4))
+    
+    # Password patterns from samples
+    pwd_pattern = random.randint(1, 5)
+    if pwd_pattern == 1:
+        password = username + random.choice(PASSWORD_SUFFIXES)
+    elif pwd_pattern == 2:
+        password = generate_numeric(random.randint(6, 10))
+    elif pwd_pattern == 3:
+        password = random.choice(NUMERIC_PATTERNS)
+    elif pwd_pattern == 4:
+        # Similar to username but different
+        password = generate_numeric(len(username)) if username.isdigit() else username + generate_numeric(4)
+    else:
+        password = generate_alphanumeric(random.randint(8, 12))
+    
+    # Expiry dates from sample range (2026-2027)
+    year = random.randint(2026, 2027)
+    month = random.randint(1, 12)
+    day = random.randint(1, 28)
+    expire = f"{year}-{month:02d}-{day:02d}"
+    
+    return f"Server:{server}\nUsername:{username}\nPassword:{password}\nExpire:{expire}"
+
+
+def generate_m3u_plus_url():
+    """Generate M3U Plus URL format from sample files."""
+    domain = random.choice(IPTV_SERVER_DOMAINS)
+    user = random.choice(NAME_BASED_USERNAMES)
+    if random.random() < 0.5:
+        user = user + generate_numeric(random.randint(2, 4))
+    
+    pwd = user + random.choice(PASSWORD_SUFFIXES)
+    
+    if ':' in domain and domain.split(':')[-1].isdigit():
+        url = f"http://{domain}/get.php?username={user}&password={pwd}&type=m3u_plus"
+    else:
+        port = random.choice([80, 8080, 8888, 25461])
+        url = f"http://{domain}:{port}/get.php?username={user}&password={pwd}&type=m3u_plus"
+    
+    return url
+
+
+def generate_portal_user_pass():
+    """Generate portal username:password pairs (IPTV panel logins)."""
+    # Mix of name-based, numeric, and common defaults
+    pattern = random.randint(1, 3)
+    
+    if pattern == 1:
+        # Name + number
+        user = random.choice(NAME_BASED_USERNAMES) + generate_numeric(random.randint(3, 5))
+        pwd = user + random.choice(PASSWORD_SUFFIXES)
+    elif pattern == 2:
+        # Numeric only (like samples)
+        user = random.choice(NUMERIC_PATTERNS) if random.random() < 0.5 else generate_numeric(6)
+        pwd = user
+    else:
+        # Numeric similar pattern
+        user = generate_numeric(6)
+        pwd = generate_numeric(6)
+    
+    return f"{user}:{pwd}"
+
+
+def generate_email_password():
+    """Generate email:password combos with email as key and password as value."""
+    email = generate_email()
+    pwd = generate_password()
+    return f"{email}:{pwd}"
+
+
+def generate_username_password():
+    """Generate random username:password combos."""
+    user = generate_alphanumeric(random.randint(6, 12))
+    pwd = generate_alphanumeric(random.randint(8, 16))
+    return f"{user}:{pwd}"
+
+
+def generate_alphanumeric_key_numeric_value(key_length, value_length):
+    """Generate alphanumeric key : numeric value (different lengths)."""
+    key = generate_alphanumeric(key_length)
+    value = generate_numeric(value_length)
+    return f"{key}:{value}"
+
+
+def generate_numeric_key_alphanumeric_value(key_length, value_length):
+    """Generate numeric key : alphanumeric value (different lengths)."""
+    key = generate_numeric(key_length)
+    value = generate_alphanumeric(value_length)
+    return f"{key}:{value}"
+
+
+def generate_name_name_separator():
+    """Generate name1:name2 where name2 has 1-3 extra random chars (excluding ', ", ^, ~, `)."""
+    name1 = random.choice(NAME_BASED_USERNAMES)
+    name2 = random.choice(NAME_BASED_USERNAMES)
+    if random.random() < 0.5:
+        name1 = name1 + generate_numeric(random.randint(2, 4))
+    if random.random() < 0.5:
+        name2 = name2 + generate_numeric(random.randint(2, 4))
+    
+    # Generate 1-3 extra chars for value (excluding forbidden: ', ", ^, ~, `)
+    extra_length = random.randint(1, 3)
+    extra = ''.join(random.choice(SAFE_CHARS) for _ in range(extra_length))
+    
+    return f"{name1}:{name2}{extra}"
+
+
+def generate_number_number_separator():
+    """Generate number1:number2 where number2 has 1-3 extra random chars (excluding ', ", ^, ~, `)."""
+    # Generate two numbers (6-8 digits each, using sample patterns or random)
+    if random.random() < 0.5:
+        num1 = random.choice(NUMERIC_PATTERNS)
+    else:
+        num1 = generate_numeric(random.randint(6, 8))
+    
+    if random.random() < 0.5:
+        num2 = random.choice(NUMERIC_PATTERNS)
+    else:
+        num2 = generate_numeric(random.randint(6, 8))
+    
+    # Generate 1-3 extra chars for value (excluding forbidden: ', ", ^, ~, `)
+    extra_length = random.randint(1, 3)
+    extra = ''.join(random.choice(SAFE_CHARS) for _ in range(extra_length))
+    
+    return f"{num1}:{num2}{extra}"
+
+
 def get_user_input():
     """Get all required inputs from user."""
     print("=== Combo List Generator ===\n")
@@ -829,44 +1107,31 @@ def get_user_input():
     
     # Type of pair
     print("\nSelect pair type:")
-    print("1.  email:password (random email:pass combos)")
-    print("2.  username:password (random user:pass combos)")
-    print("3.  key:value (different) - Random alphanumeric")
-    print("4.  key:key (same) - Random alphanumeric")
-    print("5.  key:value (different) - Random numeric only")
-    print("6.  key:key (same) - Random numeric only")
-    print("7.  Known IPTV portal defaults (admin:admin, mag:mag, etc.)")
-    print("8.  MAC:MAC pairs (MAG/STB device MAC addresses)")
-    print("9.  MAC:PIN pairs (MAC with common IPTV PIN codes)")
-    print("10. MAC:PortalURL (MAC with portal URL)")
-    print("11. MAC:User:Pass (MAC with portal credentials)")
-    print("12. Portal User:Pass (IPTV panel login combos)")
-    print("13. MAC:M3U_URL (MAC with m3u playlist URL)")
-    print("14. User:Pass@URL (Xtream Codes format: user:pass@url)")
-    print("15. MAC addresses only (one per line, custom prefix)")
-    print("16. Alphanumeric key : Numeric value (different lengths)")
-    print("17. Numeric key : Alphanumeric value (different lengths)")
-    print("18. Indian names : names (e.g., RahulSharma123:AnitaPatel456)")
-    print("19. Pakistani names : names (e.g., AliKhan456:FatimaAli789)")
-    print("20. European names : names (e.g., HansMueller789:AnnaSchmidt123)")
-    print("21. American names : names (e.g., JohnSmith999:EmilyJohnson456)")
-    print("22. Indian names : passwords (e.g., RahulSharma123:Pass1234)")
-    print("23. Pakistani names : passwords (e.g., AliKhan456:Pass4567)")
-    print("24. European names : passwords (e.g., HansMueller789:Pass7890)")
-    print("25. American names : passwords (e.g., JohnSmith999:Pass9999)")
-    print("26. Indian first names only : names (variations)")
-    print("27. Pakistani first names only : names (variations)")
-    print("28. European first names only : names (variations)")
-    print("29. American first names only : names (variations)")
-    print("30. Indian first names only : passwords (variations)")
-    print("31. Pakistani first names only : passwords (variations)")
-    print("32. European first names only : passwords (variations)")
-    print("33. American first names only : passwords (variations)")
+    print(" 1. Email:Password (random email:pass)")
+    print(" 2. Username:Password (random alphanumeric user:pass)")
+    print(" 3. Key:Value (different) - Random alphanumeric")
+    print(" 4. Key:Key (same) - Random alphanumeric")
+    print(" 5. Key:Value (different) - Random numeric only")
+    print(" 6. Key:Key (same) - Random numeric only")
+    print(" 7. IPTV Portal Defaults (admin:admin, mag:mag, etc.)")
+    print(" 8. MAC Address pairs (MAC:MAC, MAC:PIN, MAC:Portal, MAC:User:Pass)")
+    print(" 9. Portal User:Pass (IPTV panel login combos)")
+    print("10. MAC:M3U_URL (MAC with m3u playlist URL)")
+    print("11. Xtream Codes URL (user:pass@url format)")
+    print("12. Server:User:Pass:Expire (multi-line server format)")
+    print("13. M3U Plus URL (direct playlist URL)")
+    print("14. Name-based combos (Indian/Pakistani/European/American names)")
+    print("15. Numeric patterns (same, similar, from samples)")
+    print("16. MAC addresses only (one per line, custom prefix)")
+    print("17. Alphanumeric Key : Numeric Value (different lengths)")
+    print("18. Numeric Key : Alphanumeric Value (different lengths)")
+    print("19. Name:name@separator (name + name with 1-3 char separator)")
+    print("20. Number:number@separator (number + number with 1-3 char separator)")
     while True:
-        pair_type = input("Enter choice (1-33): ").strip()
-        if pair_type in [str(i) for i in range(1, 34)]:
+        pair_type = input("Enter choice (1-20): ").strip()
+        if pair_type in [str(i) for i in range(1, 21)]:
             break
-        print("Invalid choice. Enter 1-33.")
+        print("Invalid choice. Enter 1-20.")
     
     # Threading option for large counts
     use_threads = False
@@ -917,28 +1182,35 @@ def generate_single(args):
     local_random.seed(threading.current_thread().ident + i)
     
     if pair_type == '1':
-        email = ''.join(local_random.choice(string.ascii_lowercase) for _ in range(local_random.randint(6, 12))) + '@' + local_random.choice(EMAIL_DOMAINS)
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(local_random.randint(8, 16)))
-        return f"{email}:{pwd}"
-    elif pair_type == '2':
-        user = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(local_random.randint(6, 12)))
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(local_random.randint(8, 16)))
-        return f"{user}:{pwd}"
-    elif pair_type == '3':
+        # Random Alphanumeric Key:Value (different)
         key = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
         value = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
         return f"{key}:{value}"
-    elif pair_type == '4':
+    elif pair_type == '2':
+        # Random Alphanumeric Key:Key (same)
         key = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
         return f"{key}:{key}"
-    elif pair_type == '5':
+    elif pair_type == '3':
+        # Random Numeric Key:Value (different)
         key = ''.join(local_random.choice(string.digits) for _ in range(key_length))
         value = ''.join(local_random.choice(string.digits) for _ in range(value_length))
         return f"{key}:{value}"
-    elif pair_type == '6':
+    elif pair_type == '4':
+        # Random Numeric Key:Key (same)
         key = ''.join(local_random.choice(string.digits) for _ in range(key_length))
         return f"{key}:{key}"
+    elif pair_type == '5':
+        # Mixed Key:Value (Alphanumeric key : Numeric value)
+        key = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
+        value = ''.join(local_random.choice(string.digits) for _ in range(value_length))
+        return f"{key}:{value}"
+    elif pair_type == '6':
+        # Mixed Key:Value (Numeric key : Alphanumeric value)
+        key = ''.join(local_random.choice(string.digits) for _ in range(key_length))
+        value = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{value}"
     elif pair_type == '7':
+        # Known IPTV Portal Defaults
         if i < len(IPTV_PORTAL_DEFAULTS):
             user, pwd = IPTV_PORTAL_DEFAULTS[i]
             return f"{user}:{pwd}"
@@ -947,53 +1219,21 @@ def generate_single(args):
             pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
             return f"{user}:{pwd}"
     elif pair_type == '8':
+        # MAC Address pairs - return placeholder, actual format handled in sequential
         prefix_choice = local_random.choice(IPTV_MAC_PREFIXES)
         mac_parts = prefix_choice.split(':')
         remaining = 6 - len(mac_parts)
         for _ in range(remaining):
             mac_parts.append(f"{local_random.randint(0, 255):02X}")
         mac = ':'.join(mac_parts)
-        return f"{mac}:{mac}"
+        return mac  # Sequential will format
     elif pair_type == '9':
-        prefix_choice = local_random.choice(IPTV_MAC_PREFIXES)
-        mac_parts = prefix_choice.split(':')
-        remaining = 6 - len(mac_parts)
-        for _ in range(remaining):
-            mac_parts.append(f"{local_random.randint(0, 255):02X}")
-        mac = ':'.join(mac_parts)
-        pin = local_random.choice(IPTV_COMMON_PINS)
-        return f"{mac}:{pin}"
+        # Portal User:Pass - return placeholder
+        user = local_random.choice(NAME_BASED_USERNAMES) + ''.join(local_random.choice(string.digits) for _ in range(local_random.randint(3, 5)))
+        pwd = user + local_random.choice(PASSWORD_SUFFIXES)
+        return f"{user}:{pwd}"
     elif pair_type == '10':
-        prefix_choice = local_random.choice(IPTV_MAC_PREFIXES)
-        mac_parts = prefix_choice.split(':')
-        remaining = 6 - len(mac_parts)
-        for _ in range(remaining):
-            mac_parts.append(f"{local_random.randint(0, 255):02X}")
-        mac = ':'.join(mac_parts)
-        ip = f"{local_random.randint(1, 255)}.{local_random.randint(1, 255)}.{local_random.randint(1, 255)}.{local_random.randint(1, 255)}"
-        port = local_random.choice(IPTV_PORTS)
-        path = local_random.choice(IPTV_PORTAL_PATHS)
-        protocol = "https" if port == 443 else "http"
-        portal = f"{protocol}://{ip}:{port}{path}"
-        return f"{mac}:{portal}"
-    elif pair_type == '11':
-        prefix_choice = local_random.choice(IPTV_MAC_PREFIXES)
-        mac_parts = prefix_choice.split(':')
-        remaining = 6 - len(mac_parts)
-        for _ in range(remaining):
-            mac_parts.append(f"{local_random.randint(0, 255):02X}")
-        mac = ':'.join(mac_parts)
-        user, pwd = local_random.choice(IPTV_PORTAL_DEFAULTS)
-        return f"{mac}:{user}:{pwd}"
-    elif pair_type == '12':
-        if i < len(IPTV_PORTAL_DEFAULTS):
-            user, pwd = IPTV_PORTAL_DEFAULTS[i]
-            return f"{user}:{pwd}"
-        else:
-            user = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
-            pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-            return f"{user}:{pwd}"
-    elif pair_type == '13':
+        # MAC:M3U_URL - return placeholder
         prefix_choice = local_random.choice(IPTV_MAC_PREFIXES)
         mac_parts = prefix_choice.split(':')
         remaining = 6 - len(mac_parts)
@@ -1007,7 +1247,8 @@ def generate_single(args):
         protocol = "https" if port == 443 else "http"
         m3u_url = f"{protocol}://{ip}:{port}/get.php?username={user}&password={pwd}&type=m3u_plus"
         return f"{mac}:{m3u_url}"
-    elif pair_type == '14':
+    elif pair_type == '11':
+        # Xtream Codes URL
         ip = f"{local_random.randint(1, 255)}.{local_random.randint(1, 255)}.{local_random.randint(1, 255)}.{local_random.randint(1, 255)}"
         port = local_random.choice(IPTV_PORTS)
         user = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(local_random.randint(6, 12)))
@@ -1015,330 +1256,126 @@ def generate_single(args):
         protocol = "https" if port == 443 else "http"
         url = f"{protocol}://{ip}:{port}"
         return f"{user}:{pwd}@{url}"
-    elif pair_type == '15':
-        if prefix:
-            mac_parts = prefix.split(':')
-            remaining = 6 - len(mac_parts)
+    elif pair_type == '12':
+        # Server:User:Pass:Expire
+        server = local_random.choice(IPTV_SERVER_DOMAINS)
+        if not server.startswith('http'):
+            server = f"http://server"
+        username = local_random.choice(NAME_BASED_USERNAMES)
+        if local_random.random() < 0.4:
+            username = username + ''.join(local_random.choice(string.digits) for _ in range(local_random.randint(2, 4)))
+        pwd_pattern = local_random.randint(1, 4)
+        if pwd_pattern == 1:
+            password = username + local_random.choice(PASSWORD_SUFFIXES)
+        elif pwd_pattern == 2:
+            password = ''.join(local_random.choice(string.digits) for _ in range(local_random.randint(6, 10)))
+        elif pwd_pattern == 3:
+            password = local_random.choice(NUMERIC_PATTERNS)
         else:
-            prefix_choice = local_random.choice(IPTV_MAC_PREFIXES)
-            mac_parts = prefix_choice.split(':')
-            remaining = 6 - len(mac_parts)
+            password = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(local_random.randint(8, 12)))
+        year = local_random.randint(2026, 2027)
+        month = local_random.randint(1, 12)
+        day = local_random.randint(1, 28)
+        expire = f"{year}-{month:02d}-{day:02d}"
+        return f"Server:{server}\nUsername:{username}\nPassword:{password}\nExpire:{expire}"
+    elif pair_type == '13':
+        # M3U Plus URL
+        domain = local_random.choice(IPTV_SERVER_DOMAINS)
+        user = local_random.choice(NAME_BASED_USERNAMES)
+        if local_random.random() < 0.5:
+            user = user + ''.join(local_random.choice(string.digits) for _ in range(local_random.randint(2, 4)))
+        pwd = user + local_random.choice(PASSWORD_SUFFIXES)
+        if ':' in domain and domain.split(':')[-1].isdigit():
+            url = f"http://{domain}/get.php?username={user}&password={pwd}&type=m3u_plus"
+        else:
+            port = local_random.choice([80, 8080, 8888, 25461])
+            url = f"http://{domain}:{port}/get.php?username={user}&password={pwd}&type=m3u_plus"
+        return url
+    elif pair_type == '14':
+        # Name-based Key:Value - return simple format, sequential handles sub-options
+        region = local_random.choice(['indian', 'pakistani', 'european', 'american'])
+        first_names = {'indian': INDIAN_FIRST_NAMES, 'pakistani': PAKISTANI_FIRST_NAMES, 'european': EUROPEAN_FIRST_NAMES, 'american': AMERICAN_FIRST_NAMES}[region]
+        last_names = {'indian': INDIAN_LAST_NAMES, 'pakistani': PAKISTANI_LAST_NAMES, 'european': EUROPEAN_LAST_NAMES, 'american': AMERICAN_LAST_NAMES}[region]
+        first = local_random.choice(first_names).capitalize()
+        last = local_random.choice(last_names).capitalize()
+        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
+        key = local_random.choice([f"{first}{last}{num}", f"{first}.{last}{num}", f"{first}_{last}{num}"])
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
+        return f"{key}:{pwd}"
+    elif pair_type == '15':
+        # Numeric Patterns - return simple format
+        r = local_random.random()
+        if r < 0.4:
+            # Same
+            if key_length:
+                num = ''.join(local_random.choice(string.digits) for _ in range(key_length))
+            else:
+                num = local_random.choice(NUMERIC_PATTERNS) if local_random.random() < 0.3 else ''.join(local_random.choice(string.digits) for _ in range(local_random.randint(6, 8)))
+            return f"{num}:{num}"
+        elif r < 0.7:
+            # Similar
+            if key_length:
+                base = ''.join(local_random.choice(string.digits) for _ in range(key_length))
+            else:
+                base = local_random.choice(NUMERIC_PATTERNS) if local_random.random() < 0.5 else ''.join(local_random.choice(string.digits) for _ in range(6))
+            if len(base) >= 4:
+                prefix = base[:-2]
+                suffix1 = base[-2:]
+                suffix2 = f"{local_random.randint(0, 99):02d}"
+                while suffix2 == suffix1:
+                    suffix2 = f"{local_random.randint(0, 99):02d}"
+                return f"{prefix}{suffix1}:{prefix}{suffix2}"
+            else:
+                return f"{base}:{base}"
+        else:
+            # From samples
+            num = local_random.choice(NUMERIC_PATTERNS)
+            return f"{num}:{num}"
+    elif pair_type == '16':
+        # MAC addresses only
+        prefix_choice = local_random.choice(IPTV_MAC_PREFIXES)
+        mac_parts = prefix_choice.split(':')
+        remaining = 6 - len(mac_parts)
         for _ in range(remaining):
             mac_parts.append(f"{local_random.randint(0, 255):02X}")
         mac = ':'.join(mac_parts)
         return mac
-    elif pair_type == '16':
-        key = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(key_length))
-        value = ''.join(local_random.choice(string.digits) for _ in range(value_length))
-        return f"{key}:{value}"
     elif pair_type == '17':
-        key = ''.join(local_random.choice(string.digits) for _ in range(key_length))
-        value = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-        return f"{key}:{value}"
+        # Email:Password
+        email = ''.join(local_random.choice(string.ascii_lowercase) for _ in range(local_random.randint(6, 12))) + '@' + local_random.choice(EMAIL_DOMAINS)
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(local_random.randint(8, 16)))
+        return f"{email}:{pwd}"
     elif pair_type == '18':
-        # Indian names : names
-        first_names = INDIAN_FIRST_NAMES
-        last_names = INDIAN_LAST_NAMES
-        first1 = local_random.choice(first_names).capitalize()
-        last1 = local_random.choice(last_names).capitalize()
-        first2 = local_random.choice(first_names).capitalize()
-        last2 = local_random.choice(last_names).capitalize()
-        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first1}{last1}{num1}",
-            f"{first1}.{last1}{num1}",
-            f"{first1}_{last1}{num1}",
-        ])
-        value = local_random.choice([
-            f"{first2}{last2}{num2}",
-            f"{first2}.{last2}{num2}",
-            f"{first2}_{last2}{num2}",
-        ])
-        return f"{key}:{value}"
+        # Random Username:Password
+        user = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(local_random.randint(6, 12)))
+        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(local_random.randint(8, 16)))
+        return f"{user}:{pwd}"
     elif pair_type == '19':
-        # Pakistani names : names
-        first_names = PAKISTANI_FIRST_NAMES
-        last_names = PAKISTANI_LAST_NAMES
-        first1 = local_random.choice(first_names).capitalize()
-        last1 = local_random.choice(last_names).capitalize()
-        first2 = local_random.choice(first_names).capitalize()
-        last2 = local_random.choice(last_names).capitalize()
-        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first1}{last1}{num1}",
-            f"{first1}.{last1}{num1}",
-            f"{first1}_{last1}{num1}",
-        ])
-        value = local_random.choice([
-            f"{first2}{last2}{num2}",
-            f"{first2}.{last2}{num2}",
-            f"{first2}_{last2}{num2}",
-        ])
-        return f"{key}:{value}"
+        # Name:name@separator (separator: 1-3 chars, no ',",^~`)
+        name1 = local_random.choice(NAME_BASED_USERNAMES)
+        name2 = local_random.choice(NAME_BASED_USERNAMES)
+        if local_random.random() < 0.5:
+            name1 = name1 + ''.join(local_random.choice(string.digits) for _ in range(local_random.randint(2, 4)))
+        if local_random.random() < 0.5:
+            name2 = name2 + ''.join(local_random.choice(string.digits) for _ in range(local_random.randint(2, 4)))
+        sep_length = local_random.randint(1, 3)
+        # Exclude problematic chars: ',",^~` + +,*,<,>,/,\,?
+        separator = ''.join(local_random.choice(SAFE_CHARS) for _ in range(sep_length))
+        return f"{name1}:{name2}{separator}"
     elif pair_type == '20':
-        # European names : names
-        first_names = EUROPEAN_FIRST_NAMES
-        last_names = EUROPEAN_LAST_NAMES
-        first1 = local_random.choice(first_names).capitalize()
-        last1 = local_random.choice(last_names).capitalize()
-        first2 = local_random.choice(first_names).capitalize()
-        last2 = local_random.choice(last_names).capitalize()
-        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first1}{last1}{num1}",
-            f"{first1}.{last1}{num1}",
-            f"{first1}_{last1}{num1}",
-        ])
-        value = local_random.choice([
-            f"{first2}{last2}{num2}",
-            f"{first2}.{last2}{num2}",
-            f"{first2}_{last2}{num2}",
-        ])
-        return f"{key}:{value}"
-    elif pair_type == '21':
-        # American names : names
-        first_names = AMERICAN_FIRST_NAMES
-        last_names = AMERICAN_LAST_NAMES
-        first1 = local_random.choice(first_names).capitalize()
-        last1 = local_random.choice(last_names).capitalize()
-        first2 = local_random.choice(first_names).capitalize()
-        last2 = local_random.choice(last_names).capitalize()
-        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first1}{last1}{num1}",
-            f"{first1}.{last1}{num1}",
-            f"{first1}_{last1}{num1}",
-        ])
-        value = local_random.choice([
-            f"{first2}{last2}{num2}",
-            f"{first2}.{last2}{num2}",
-            f"{first2}_{last2}{num2}",
-        ])
-        return f"{key}:{value}"
-    elif pair_type == '22':
-        # Indian names : passwords
-        first_names = INDIAN_FIRST_NAMES
-        last_names = INDIAN_LAST_NAMES
-        first = local_random.choice(first_names).capitalize()
-        last = local_random.choice(last_names).capitalize()
-        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first}{last}{num}",
-            f"{first}.{last}{num}",
-            f"{first}_{last}{num}",
-        ])
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-        return f"{key}:{pwd}"
-    elif pair_type == '23':
-        # Pakistani names : passwords
-        first_names = PAKISTANI_FIRST_NAMES
-        last_names = PAKISTANI_LAST_NAMES
-        first = local_random.choice(first_names).capitalize()
-        last = local_random.choice(last_names).capitalize()
-        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first}{last}{num}",
-            f"{first}.{last}{num}",
-            f"{first}_{last}{num}",
-        ])
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-        return f"{key}:{pwd}"
-    elif pair_type == '24':
-        # European names : passwords
-        first_names = EUROPEAN_FIRST_NAMES
-        last_names = EUROPEAN_LAST_NAMES
-        first = local_random.choice(first_names).capitalize()
-        last = local_random.choice(last_names).capitalize()
-        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first}{last}{num}",
-            f"{first}.{last}{num}",
-            f"{first}_{last}{num}",
-        ])
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-        return f"{key}:{pwd}"
-    elif pair_type == '25':
-        # American names : passwords
-        first_names = AMERICAN_FIRST_NAMES
-        last_names = AMERICAN_LAST_NAMES
-        first = local_random.choice(first_names).capitalize()
-        last = local_random.choice(last_names).capitalize()
-        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first}{last}{num}",
-            f"{first}.{last}{num}",
-            f"{first}_{last}{num}",
-        ])
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-        return f"{key}:{pwd}"
-    elif pair_type == '26':
-        # Indian first names only : names (variations)
-        first_names = INDIAN_FIRST_NAMES
-        first1 = local_random.choice(first_names).capitalize()
-        first2 = local_random.choice(first_names).capitalize()
-        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first1}{num1}",
-            f"{first1}{num1}{first1[:3].lower()}",
-            f"{first1.lower()}{num1}",
-            f"{first1[0].lower()}{first1[1:]}{num1}",
-            f"{first1}_{num1}",
-            f"{first1}.{num1}",
-            f"{first1}{num1}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
-        ])
-        value = local_random.choice([
-            f"{first2}{num2}",
-            f"{first2}{num2}{first2[:3].lower()}",
-            f"{first2.lower()}{num2}",
-            f"{first2[0].lower()}{first2[1:]}{num2}",
-            f"{first2}_{num2}",
-            f"{first2}.{num2}",
-        ])
-        return f"{key}:{value}"
-    elif pair_type == '27':
-        # Pakistani first names only : names (variations)
-        first_names = PAKISTANI_FIRST_NAMES
-        first1 = local_random.choice(first_names).capitalize()
-        first2 = local_random.choice(first_names).capitalize()
-        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first1}{num1}",
-            f"{first1}{num1}{first1[:3].lower()}",
-            f"{first1.lower()}{num1}",
-            f"{first1[0].lower()}{first1[1:]}{num1}",
-            f"{first1}_{num1}",
-            f"{first1}.{num1}",
-            f"{first1}{num1}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
-        ])
-        value = local_random.choice([
-            f"{first2}{num2}",
-            f"{first2}{num2}{first2[:3].lower()}",
-            f"{first2.lower()}{num2}",
-            f"{first2[0].lower()}{first2[1:]}{num2}",
-            f"{first2}_{num2}",
-            f"{first2}.{num2}",
-        ])
-        return f"{key}:{value}"
-    elif pair_type == '28':
-        # European first names only : names (variations)
-        first_names = EUROPEAN_FIRST_NAMES
-        first1 = local_random.choice(first_names).capitalize()
-        first2 = local_random.choice(first_names).capitalize()
-        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first1}{num1}",
-            f"{first1}{num1}{first1[:3].lower()}",
-            f"{first1.lower()}{num1}",
-            f"{first1[0].lower()}{first1[1:]}{num1}",
-            f"{first1}_{num1}",
-            f"{first1}.{num1}",
-            f"{first1}{num1}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
-        ])
-        value = local_random.choice([
-            f"{first2}{num2}",
-            f"{first2}{num2}{first2[:3].lower()}",
-            f"{first2.lower()}{num2}",
-            f"{first2[0].lower()}{first2[1:]}{num2}",
-            f"{first2}_{num2}",
-            f"{first2}.{num2}",
-        ])
-        return f"{key}:{value}"
-    elif pair_type == '29':
-        # American first names only : names (variations)
-        first_names = AMERICAN_FIRST_NAMES
-        first1 = local_random.choice(first_names).capitalize()
-        first2 = local_random.choice(first_names).capitalize()
-        num1 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        num2 = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first1}{num1}",
-            f"{first1}{num1}{first1[:3].lower()}",
-            f"{first1.lower()}{num1}",
-            f"{first1[0].lower()}{first1[1:]}{num1}",
-            f"{first1}_{num1}",
-            f"{first1}.{num1}",
-            f"{first1}{num1}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
-        ])
-        value = local_random.choice([
-            f"{first2}{num2}",
-            f"{first2}{num2}{first2[:3].lower()}",
-            f"{first2.lower()}{num2}",
-            f"{first2[0].lower()}{first2[1:]}{num2}",
-            f"{first2}_{num2}",
-            f"{first2}.{num2}",
-        ])
-        return f"{key}:{value}"
-    elif pair_type == '30':
-        # Indian first names only : passwords (variations)
-        first_names = INDIAN_FIRST_NAMES
-        first = local_random.choice(first_names).capitalize()
-        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first}{num}",
-            f"{first}{num}{first[:3].lower()}",
-            f"{first.lower()}{num}",
-            f"{first[0].lower()}{first[1:]}{num}",
-            f"{first}_{num}",
-            f"{first}.{num}",
-            f"{first}{num}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
-        ])
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-        return f"{key}:{pwd}"
-    elif pair_type == '31':
-        # Pakistani first names only : passwords (variations)
-        first_names = PAKISTANI_FIRST_NAMES
-        first = local_random.choice(first_names).capitalize()
-        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first}{num}",
-            f"{first}{num}{first[:3].lower()}",
-            f"{first.lower()}{num}",
-            f"{first[0].lower()}{first[1:]}{num}",
-            f"{first}_{num}",
-            f"{first}.{num}",
-            f"{first}{num}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
-        ])
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-        return f"{key}:{pwd}"
-    elif pair_type == '32':
-        # European first names only : passwords (variations)
-        first_names = EUROPEAN_FIRST_NAMES
-        first = local_random.choice(first_names).capitalize()
-        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first}{num}",
-            f"{first}{num}{first[:3].lower()}",
-            f"{first.lower()}{num}",
-            f"{first[0].lower()}{first[1:]}{num}",
-            f"{first}_{num}",
-            f"{first}.{num}",
-            f"{first}{num}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
-        ])
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-        return f"{key}:{pwd}"
-    elif pair_type == '33':
-        # American first names only : passwords (variations)
-        first_names = AMERICAN_FIRST_NAMES
-        first = local_random.choice(first_names).capitalize()
-        num = str(local_random.randint(1, 9999)) if local_random.random() < 0.7 else ""
-        key = local_random.choice([
-            f"{first}{num}",
-            f"{first}{num}{first[:3].lower()}",
-            f"{first.lower()}{num}",
-            f"{first[0].lower()}{first[1:]}{num}",
-            f"{first}_{num}",
-            f"{first}.{num}",
-            f"{first}{num}{local_random.choice('abcdefghijklmnopqrstuvwxyz')}",
-        ])
-        pwd = ''.join(local_random.choice(string.ascii_letters + string.digits) for _ in range(value_length))
-        return f"{key}:{pwd}"
+        # Number:number@separator (separator: 1-3 chars, no ',",^~` + +,*,<,>,/,\,?)
+        if local_random.random() < 0.5:
+            num1 = local_random.choice(NUMERIC_PATTERNS)
+        else:
+            num1 = ''.join(local_random.choice(string.digits) for _ in range(local_random.randint(6, 8)))
+        if local_random.random() < 0.5:
+            num2 = local_random.choice(NUMERIC_PATTERNS)
+        else:
+            num2 = ''.join(local_random.choice(string.digits) for _ in range(local_random.randint(6, 8)))
+        sep_length = local_random.randint(1, 3)
+        # Exclude problematic chars: ',",^~` + +,*,<,>,/,\,?
+        separator = ''.join(local_random.choice(SAFE_CHARS) for _ in range(sep_length))
+        return f"{num1}:{num2}{separator}"
     return ""
 
 
@@ -1381,27 +1418,7 @@ def generate_combos_sequential(count, key_length, value_length, pair_type):
         show_progress(i + 1, count, start_time, "Generating: ")
     
     if pair_type == '1':
-        # email:password
-        type_label = "EMAILPASS"
-        pair_label = "EMAILPASS"
-        for i in range(count):
-            email = generate_email()
-            pwd = generate_password()
-            combos.append(f"{email}:{pwd}")
-            update_progress(i)
-    
-    elif pair_type == '2':
-        # username:password
-        type_label = "USERPASS"
-        pair_label = "USERPASS"
-        for i in range(count):
-            user = generate_alphanumeric(random.randint(6, 12))
-            pwd = generate_password()
-            combos.append(f"{user}:{pwd}")
-            update_progress(i)
-    
-    elif pair_type == '3':
-        # key:value (different) - alphanumeric
+        # Random Alphanumeric Key:Value (different)
         type_label = "ALPHANUM"
         pair_label = "KEYVALUE"
         for i in range(count):
@@ -1410,8 +1427,8 @@ def generate_combos_sequential(count, key_length, value_length, pair_type):
             combos.append(f"{key}:{value}")
             update_progress(i)
     
-    elif pair_type == '4':
-        # key:key (same) - alphanumeric
+    elif pair_type == '2':
+        # Random Alphanumeric Key:Key (same)
         type_label = "ALPHANUM"
         pair_label = "KEYKEY"
         for i in range(count):
@@ -1419,8 +1436,8 @@ def generate_combos_sequential(count, key_length, value_length, pair_type):
             combos.append(f"{key}:{key}")
             update_progress(i)
     
-    elif pair_type == '5':
-        # key:value (different) - numeric
+    elif pair_type == '3':
+        # Random Numeric Key:Value (different)
         type_label = "NUMERIC"
         pair_label = "KEYVALUE"
         for i in range(count):
@@ -1429,8 +1446,8 @@ def generate_combos_sequential(count, key_length, value_length, pair_type):
             combos.append(f"{key}:{value}")
             update_progress(i)
     
-    elif pair_type == '6':
-        # key:key (same) - numeric
+    elif pair_type == '4':
+        # Random Numeric Key:Key (same)
         type_label = "NUMERIC"
         pair_label = "KEYKEY"
         for i in range(count):
@@ -1438,8 +1455,28 @@ def generate_combos_sequential(count, key_length, value_length, pair_type):
             combos.append(f"{key}:{key}")
             update_progress(i)
     
+    elif pair_type == '5':
+        # Mixed Key:Value (Alphanumeric key : Numeric value)
+        type_label = "MIXED"
+        pair_label = "ALPHANUM_NUMERIC"
+        for i in range(count):
+            key = generate_alphanumeric(key_length)
+            value = generate_numeric(value_length)
+            combos.append(f"{key}:{value}")
+            update_progress(i)
+    
+    elif pair_type == '6':
+        # Mixed Key:Value (Numeric key : Alphanumeric value)
+        type_label = "MIXED"
+        pair_label = "NUMERIC_ALPHANUM"
+        for i in range(count):
+            key = generate_numeric(key_length)
+            value = generate_alphanumeric(value_length)
+            combos.append(f"{key}:{value}")
+            update_progress(i)
+    
     elif pair_type == '7':
-        # Known IPTV portal defaults
+        # Known IPTV Portal Defaults
         type_label = "IPTV"
         pair_label = "PORTALDEFAULTS"
         for i, (user, pwd) in enumerate(IPTV_PORTAL_DEFAULTS):
@@ -1454,61 +1491,59 @@ def generate_combos_sequential(count, key_length, value_length, pair_type):
             update_progress(len(combos) - 1)
     
     elif pair_type == '8':
-        # MAC:MAC pairs
-        type_label = "IPTV"
-        pair_label = "MACMAC"
-        for i in range(count):
-            mac = generate_mac_address()
-            combos.append(f"{mac}:{mac}")
-            update_progress(i)
+        # MAC Address pairs - sub-menu for specific format
+        mac_format = input("  MAC format:\n   1. MAC:MAC\n   2. MAC:PIN\n   3. MAC:PortalURL\n   4. MAC:User:Pass\n   Enter choice (1-4) [1]: ").strip() or '1'
+        if mac_format == '1':
+            type_label = "IPTV"
+            pair_label = "MACMAC"
+            for i in range(count):
+                mac = generate_mac_address()
+                combos.append(f"{mac}:{mac}")
+                update_progress(i)
+        elif mac_format == '2':
+            type_label = "IPTV"
+            pair_label = "MACPIN"
+            for i in range(count):
+                mac = generate_mac_address()
+                pin = random.choice(IPTV_COMMON_PINS)
+                combos.append(f"{mac}:{pin}")
+                update_progress(i)
+        elif mac_format == '3':
+            type_label = "IPTV"
+            pair_label = "MACPORTAL"
+            for i in range(count):
+                mac = generate_mac_address()
+                portal = generate_portal_url()
+                combos.append(f"{mac}:{portal}")
+                update_progress(i)
+        elif mac_format == '4':
+            type_label = "IPTV"
+            pair_label = "MACUSERPASS"
+            for i in range(count):
+                mac = generate_mac_address()
+                user, pwd = random.choice(IPTV_PORTAL_DEFAULTS)
+                combos.append(f"{mac}:{user}:{pwd}")
+                update_progress(i)
     
     elif pair_type == '9':
-        # MAC:PIN pairs
+        # Portal User:Pass (IPTV panel login combos)
+        portal_format = input("  Portal format:\n   1. Name-based (waleed:waleed1)\n   2. Numeric same (232312:232312)\n   3. Numeric similar (232312:232399)\n   4. From samples (mixed patterns)\n   Enter choice (1-4) [4]: ").strip() or '4'
         type_label = "IPTV"
-        pair_label = "MACPIN"
+        pair_label = "PORTALUSERPASS"
         for i in range(count):
-            mac = generate_mac_address()
-            pin = random.choice(IPTV_COMMON_PINS)
-            combos.append(f"{mac}:{pin}")
+            if portal_format == '1':
+                combo = generate_name_password_suffix()
+            elif portal_format == '2':
+                combo = generate_numeric_username_password_same(key_length)
+            elif portal_format == '3':
+                combo = generate_numeric_username_password_similar(key_length)
+            else:
+                combo = generate_portal_user_pass()
+            combos.append(combo)
             update_progress(i)
     
     elif pair_type == '10':
-        # MAC:PortalURL
-        type_label = "IPTV"
-        pair_label = "MACPORTAL"
-        for i in range(count):
-            mac = generate_mac_address()
-            portal = generate_portal_url()
-            combos.append(f"{mac}:{portal}")
-            update_progress(i)
-    
-    elif pair_type == '11':
-        # MAC:User:Pass
-        type_label = "IPTV"
-        pair_label = "MACUSERPASS"
-        for i in range(count):
-            mac = generate_mac_address()
-            user, pwd = random.choice(IPTV_PORTAL_DEFAULTS)
-            combos.append(f"{mac}:{user}:{pwd}")
-            update_progress(i)
-    
-    elif pair_type == '12':
-        # Portal User:Pass
-        type_label = "IPTV"
-        pair_label = "PORTALUSERPASS"
-        for i, (user, pwd) in enumerate(IPTV_PORTAL_DEFAULTS):
-            if i >= count:
-                break
-            combos.append(f"{user}:{pwd}")
-            update_progress(i)
-        while len(combos) < count:
-            user = generate_alphanumeric(key_length)
-            pwd = generate_alphanumeric(value_length)
-            combos.append(f"{user}:{pwd}")
-            update_progress(len(combos) - 1)
-    
-    elif pair_type == '13':
-        # MAC:M3U_URL
+        # MAC:M3U_URL (MAC with m3u playlist URL)
         type_label = "IPTV"
         pair_label = "MACM3U"
         for i in range(count):
@@ -1522,8 +1557,8 @@ def generate_combos_sequential(count, key_length, value_length, pair_type):
             combos.append(f"{mac}:{m3u_url}")
             update_progress(i)
     
-    elif pair_type == '14':
-        # User:Pass@URL (Xtream Codes format)
+    elif pair_type == '11':
+        # Xtream Codes URL (user:pass@url format)
         type_label = "IPTV"
         pair_label = "XTREAMCODES"
         for i in range(count):
@@ -1536,238 +1571,176 @@ def generate_combos_sequential(count, key_length, value_length, pair_type):
             combos.append(f"{user}:{pwd}@{url}")
             update_progress(i)
     
+    elif pair_type == '12':
+        # Server:User:Pass:Expire (multi-line server format)
+        type_label = "IPTV"
+        pair_label = "SERVERUSERPASS"
+        for i in range(count):
+            combo = generate_server_user_pass_expire()
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '13':
+        # M3U Plus URL (direct playlist URL)
+        type_label = "IPTV"
+        pair_label = "M3UPLUS"
+        for i in range(count):
+            combo = generate_m3u_plus_url()
+            combos.append(combo)
+            update_progress(i)
+    
+    elif pair_type == '14':
+        # Name-based Key:Value (Indian/Pakistani/European/American names)
+        name_region = input("  Region:\n   1. Indian\n   2. Pakistani\n   3. European\n   4. American\n   Enter choice (1-4) [1]: ").strip() or '1'
+        name_type = input("  Type:\n   1. Name:Name (both names)\n   2. Name:Password (name with password)\n   3. FirstName:FirstName (first names only)\n   4. FirstName:Password (first names with password)\n   Enter choice (1-4) [1]: ").strip() or '1'
+        
+        regions = {'1': 'indian', '2': 'pakistani', '3': 'european', '4': 'american'}
+        region = regions.get(name_region, 'indian')
+        
+        if name_type == '1':
+            type_label = "NAMES"
+            pair_label = f"{region.upper()}_NAMES"
+            for i in range(count):
+                combo = generate_name_pair(region, key_length, value_length)
+                combos.append(combo)
+                update_progress(i)
+        elif name_type == '2':
+            type_label = "NAMES"
+            pair_label = f"{region.upper()}_NAME_PASS"
+            for i in range(count):
+                combo = generate_name_password_pair(region, key_length, value_length)
+                combos.append(combo)
+                update_progress(i)
+        elif name_type == '3':
+            type_label = "NAMES"
+            pair_label = f"{region.upper()}_FIRSTONLY_NAMES"
+            for i in range(count):
+                combo = generate_firstname_only_pair(region, key_length, value_length)
+                combos.append(combo)
+                update_progress(i)
+        else:
+            type_label = "NAMES"
+            pair_label = f"{region.upper()}_FIRSTONLY_PASS"
+            for i in range(count):
+                combo = generate_firstname_password_pair(region, key_length, value_length)
+                combos.append(combo)
+                update_progress(i)
+    
     elif pair_type == '15':
-        # MAC addresses only with custom prefix
+        # Numeric Patterns (same, similar, from samples)
+        num_format = input("  Format:\n   1. Same (232312:232312)\n   2. Similar (232312:232399)\n   3. From samples (mixed)\n   Enter choice (1-3) [3]: ").strip() or '3'
+        type_label = "IPTV"
+        if num_format == '1':
+            pair_label = "NUMSAME"
+            for i in range(count):
+                combo = generate_numeric_username_password_same(key_length)
+                combos.append(combo)
+                update_progress(i)
+        elif num_format == '2':
+            pair_label = "NUMSIMILAR"
+            for i in range(count):
+                combo = generate_numeric_username_password_similar(key_length)
+                combos.append(combo)
+                update_progress(i)
+        else:
+            pair_label = "NUMSAMPLES"
+            for i in range(count):
+                # Mixed: 40% same, 30% similar, 30% from sample patterns
+                r = random.random()
+                if r < 0.4:
+                    combo = generate_numeric_username_password_same(key_length)
+                elif r < 0.7:
+                    combo = generate_numeric_username_password_similar(key_length)
+                else:
+                    num = random.choice(NUMERIC_PATTERNS)
+                    combo = f"{num}:{num}"
+                combos.append(combo)
+                update_progress(i)
+    
+    elif pair_type == '16':
+        # MAC addresses only (one per line, custom prefix)
         type_label = "IPTV"
         pair_label = "MACONLY"
-        prefix = input("Enter MAC prefix pattern (e.g., 00:1A:79, 00:1B:44) or press Enter for random: ").strip()
+        prefix = input("  Enter MAC prefix pattern (e.g., 00:1A:79, 00:1B:44) or press Enter for random: ").strip()
         if prefix and not re.match(r'^([0-9A-Fa-f]{2}:){2,5}[0-9A-Fa-f]{2}$', prefix) and not re.match(r'^([0-9A-Fa-f]{2}:){2,5}$', prefix):
-            print("Invalid prefix format. Using random prefixes.")
+            print("  Invalid prefix format. Using random prefixes.")
             prefix = None
         for i in range(count):
             mac = generate_mac_address(prefix if prefix else None)
             combos.append(mac)
             update_progress(i)
     
-    elif pair_type == '16':
-        # Alphanumeric key : Numeric value (different lengths)
-        type_label = "MIXED"
-        pair_label = "ALPHANUM_NUMERIC"
-        for i in range(count):
-            key = generate_alphanumeric(key_length)
-            value = generate_numeric(value_length)
-            combos.append(f"{key}:{value}")
-            update_progress(i)
-    
     elif pair_type == '17':
-        # Numeric key : Alphanumeric value (different lengths)
-        type_label = "MIXED"
-        pair_label = "NUMERIC_ALPHANUM"
+        # Email:Password (random email:pass combos)
+        type_label = "EMAILPASS"
+        pair_label = "EMAILPASS"
         for i in range(count):
-            key = generate_numeric(key_length)
-            value = generate_alphanumeric(value_length)
-            combos.append(f"{key}:{value}")
+            email = generate_email()
+            pwd = generate_password()
+            combos.append(f"{email}:{pwd}")
             update_progress(i)
     
     elif pair_type == '18':
-        # Indian names : names
-        type_label = "NAMES"
-        pair_label = "INDIAN_NAMES"
+        # Random Username:Password (alphanumeric)
+        type_label = "USERPASS"
+        pair_label = "USERPASS"
         for i in range(count):
-            combo = generate_name_pair('indian', key_length, value_length)
-            combos.append(combo)
+            user = generate_alphanumeric(random.randint(6, 12))
+            pwd = generate_alphanumeric(random.randint(8, 16))
+            combos.append(f"{user}:{pwd}")
             update_progress(i)
     
     elif pair_type == '19':
-        # Pakistani names : names
-        type_label = "NAMES"
-        pair_label = "PAKISTANI_NAMES"
+        # Name:name@separator (name + name with 1-3 char separator)
+        type_label = "NAMESEP"
+        pair_label = "NAME_NAME_SEP"
         for i in range(count):
-            combo = generate_name_pair('pakistani', key_length, value_length)
+            combo = generate_name_name_separator()
             combos.append(combo)
             update_progress(i)
     
     elif pair_type == '20':
-        # European names : names
-        type_label = "NAMES"
-        pair_label = "EUROPEAN_NAMES"
+        # Number:number@separator (number + number with 1-3 char separator)
+        type_label = "NUMSEP"
+        pair_label = "NUM_NUM_SEP"
         for i in range(count):
-            combo = generate_name_pair('european', key_length, value_length)
+            combo = generate_number_number_separator()
             combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '21':
-        # American names : names
-        type_label = "NAMES"
-        pair_label = "AMERICAN_NAMES"
-        for i in range(count):
-            combo = generate_name_pair('american', key_length, value_length)
-            combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '22':
-        # Indian names : passwords
-        type_label = "NAMES"
-        pair_label = "INDIAN_NAME_PASS"
-        for i in range(count):
-            combo = generate_name_password_pair('indian', key_length, value_length)
-            combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '23':
-        # Pakistani names : passwords
-        type_label = "NAMES"
-        pair_label = "PAKISTANI_NAME_PASS"
-        for i in range(count):
-            combo = generate_name_password_pair('pakistani', key_length, value_length)
-            combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '24':
-        # European names : passwords
-        type_label = "NAMES"
-        pair_label = "EUROPEAN_NAME_PASS"
-        for i in range(count):
-            combo = generate_name_password_pair('european', key_length, value_length)
-            combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '25':
-        # American names : passwords
-        type_label = "NAMES"
-        pair_label = "AMERICAN_NAME_PASS"
-        for i in range(count):
-            combo = generate_name_password_pair('american', key_length, value_length)
-            combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '26':
-        # Indian first names only : names
-        type_label = "NAMES"
-        pair_label = "INDIAN_FIRSTONLY_NAMES"
-        for i in range(count):
-            combo = generate_firstname_only_pair('indian', key_length, value_length)
-            combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '27':
-        # Pakistani first names only : names
-        type_label = "NAMES"
-        pair_label = "PAKISTANI_FIRSTONLY_NAMES"
-        for i in range(count):
-            combo = generate_firstname_only_pair('pakistani', key_length, value_length)
-            combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '28':
-        # European first names only : names
-        type_label = "NAMES"
-        pair_label = "EUROPEAN_FIRSTONLY_NAMES"
-        for i in range(count):
-            combo = generate_firstname_only_pair('european', key_length, value_length)
-            combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '29':
-        # American first names only : names
-        type_label = "NAMES"
-        pair_label = "AMERICAN_FIRSTONLY_NAMES"
-        for i in range(count):
-            combo = generate_firstname_only_pair('american', key_length, value_length)
-            combos.append(combo)
-            update_progress(i)
-    
-    elif pair_type == '30':
-        # Indian first names only : passwords
-        type_label = "NAMES"
-        pair_label = "INDIAN_FIRSTONLY_PASS"
-        for i in range(count):
-            first_names = INDIAN_FIRST_NAMES
-            first = random.choice(first_names).capitalize()
-            num = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
-            patterns = [
-                f"{first}{num}",
-                f"{first}{num}{first[:3].lower()}",
-                f"{first.lower()}{num}",
-                f"{first[0].lower()}{first[1:]}{num}",
-                f"{first}_{num}",
-                f"{first}.{num}",
-                f"{first}{num}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
-            ]
-            key = random.choice(patterns)
-            pwd = generate_alphanumeric(value_length) if value_length else generate_password()
-            combos.append(f"{key}:{pwd}")
-            update_progress(i)
-    
-    elif pair_type == '31':
-        # Pakistani first names only : passwords
-        type_label = "NAMES"
-        pair_label = "PAKISTANI_FIRSTONLY_PASS"
-        for i in range(count):
-            first_names = PAKISTANI_FIRST_NAMES
-            first = random.choice(first_names).capitalize()
-            num = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
-            patterns = [
-                f"{first}{num}",
-                f"{first}{num}{first[:3].lower()}",
-                f"{first.lower()}{num}",
-                f"{first[0].lower()}{first[1:]}{num}",
-                f"{first}_{num}",
-                f"{first}.{num}",
-                f"{first}{num}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
-            ]
-            key = random.choice(patterns)
-            pwd = generate_alphanumeric(value_length) if value_length else generate_password()
-            combos.append(f"{key}:{pwd}")
-            update_progress(i)
-    
-    elif pair_type == '32':
-        # European first names only : passwords
-        type_label = "NAMES"
-        pair_label = "EUROPEAN_FIRSTONLY_PASS"
-        for i in range(count):
-            first_names = EUROPEAN_FIRST_NAMES
-            first = random.choice(first_names).capitalize()
-            num = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
-            patterns = [
-                f"{first}{num}",
-                f"{first}{num}{first[:3].lower()}",
-                f"{first.lower()}{num}",
-                f"{first[0].lower()}{first[1:]}{num}",
-                f"{first}_{num}",
-                f"{first}.{num}",
-                f"{first}{num}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
-            ]
-            key = random.choice(patterns)
-            pwd = generate_alphanumeric(value_length) if value_length else generate_password()
-            combos.append(f"{key}:{pwd}")
-            update_progress(i)
-    
-    elif pair_type == '33':
-        # American first names only : passwords
-        type_label = "NAMES"
-        pair_label = "AMERICAN_FIRSTONLY_PASS"
-        for i in range(count):
-            first_names = AMERICAN_FIRST_NAMES
-            first = random.choice(first_names).capitalize()
-            num = str(random.randint(1, 9999)) if random.random() < 0.7 else ""
-            patterns = [
-                f"{first}{num}",
-                f"{first}{num}{first[:3].lower()}",
-                f"{first.lower()}{num}",
-                f"{first[0].lower()}{first[1:]}{num}",
-                f"{first}_{num}",
-                f"{first}.{num}",
-                f"{first}{num}{random.choice('abcdefghijklmnopqrstuvwxyz')}",
-            ]
-            key = random.choice(patterns)
-            pwd = generate_alphanumeric(value_length) if value_length else generate_password()
-            combos.append(f"{key}:{pwd}")
             update_progress(i)
     
     sys.stdout.write('\n')
     sys.stdout.flush()
     return combos, type_label, pair_label
+
+
+def generate_combos_parallel(count, key_length, value_length, pair_type, prefix=None, num_threads=None):
+    """Generate combos using multiple threads."""
+    if num_threads is None:
+        num_threads = min(32, (os.cpu_count() or 4) * 4)
+    
+    combos = [None] * count
+    start_time = time.time()
+    
+    # Prepare arguments for each worker
+    args_list = [(i, count, key_length, value_length, pair_type, prefix) for i in range(count)]
+    
+    with ThreadPoolExecutor(max_workers=num_threads) as executor:
+        future_to_index = {executor.submit(generate_single, args): args[0] for args in args_list}
+        
+        completed = 0
+        for future in as_completed(future_to_index):
+            index = future_to_index[future]
+            try:
+                result = future.result()
+                combos[index] = result
+            except Exception as e:
+                combos[index] = ""
+            completed += 1
+            show_progress(completed, count, start_time, "Generating: ")
+    
+    sys.stdout.write('\n')
+    sys.stdout.flush()
+    return [c for c in combos if c]
 
 
 def write_output_file(combos, type_label, pair_label, key_length, value_length):
@@ -1807,39 +1780,26 @@ def main():
             combos = generate_combos_parallel(count, key_length, value_length, pair_type, num_threads=num_threads)
             # Get labels for parallel generation
             type_labels = {
-                '1': ('EMAILPASS', 'EMAILPASS'),
-                '2': ('USERPASS', 'USERPASS'),
-                '3': ('ALPHANUM', 'KEYVALUE'),
-                '4': ('ALPHANUM', 'KEYKEY'),
-                '5': ('NUMERIC', 'KEYVALUE'),
-                '6': ('NUMERIC', 'KEYKEY'),
+                '1': ('ALPHANUM', 'KEYVALUE'),
+                '2': ('ALPHANUM', 'KEYKEY'),
+                '3': ('NUMERIC', 'KEYVALUE'),
+                '4': ('NUMERIC', 'KEYKEY'),
+                '5': ('MIXED', 'ALPHANUM_NUMERIC'),
+                '6': ('MIXED', 'NUMERIC_ALPHANUM'),
                 '7': ('IPTV', 'PORTALDEFAULTS'),
-                '8': ('IPTV', 'MACMAC'),
-                '9': ('IPTV', 'MACPIN'),
-                '10': ('IPTV', 'MACPORTAL'),
-                '11': ('IPTV', 'MACUSERPASS'),
-                '12': ('IPTV', 'PORTALUSERPASS'),
-                '13': ('IPTV', 'MACM3U'),
-                '14': ('IPTV', 'XTREAMCODES'),
-                '15': ('IPTV', 'MACONLY'),
-                '16': ('MIXED', 'ALPHANUM_NUMERIC'),
-                '17': ('MIXED', 'NUMERIC_ALPHANUM'),
-                '18': ('NAMES', 'INDIAN_NAMES'),
-                '19': ('NAMES', 'PAKISTANI_NAMES'),
-                '20': ('NAMES', 'EUROPEAN_NAMES'),
-                '21': ('NAMES', 'AMERICAN_NAMES'),
-                '22': ('NAMES', 'INDIAN_PASS'),
-                '23': ('NAMES', 'PAKISTANI_PASS'),
-                '24': ('NAMES', 'EUROPEAN_PASS'),
-                '25': ('NAMES', 'AMERICAN_PASS'),
-                '26': ('NAMES', 'INDIAN_FIRSTONLY_NAMES'),
-                '27': ('NAMES', 'PAKISTANI_FIRSTONLY_NAMES'),
-                '28': ('NAMES', 'EUROPEAN_FIRSTONLY_NAMES'),
-                '29': ('NAMES', 'AMERICAN_FIRSTONLY_NAMES'),
-                '30': ('NAMES', 'INDIAN_FIRSTONLY_PASS'),
-                '31': ('NAMES', 'PAKISTANI_FIRSTONLY_PASS'),
-                '32': ('NAMES', 'EUROPEAN_FIRSTONLY_PASS'),
-                '33': ('NAMES', 'AMERICAN_FIRSTONLY_PASS'),
+                '8': ('IPTV', 'MACMIXED'),
+                '9': ('IPTV', 'PORTALUSERPASS'),
+                '10': ('IPTV', 'MACM3U'),
+                '11': ('IPTV', 'XTREAMCODES'),
+                '12': ('IPTV', 'SERVERUSERPASS'),
+                '13': ('IPTV', 'M3UPLUS'),
+                '14': ('NAMES', 'NAMES_MIXED'),
+                '15': ('IPTV', 'NUMPATTERNS'),
+                '16': ('IPTV', 'MACONLY'),
+                '17': ('EMAILPASS', 'EMAILPASS'),
+                '18': ('USERPASS', 'USERPASS'),
+                '19': ('NAMESEP', 'NAME_NAME_SEP'),
+                '20': ('NUMSEP', 'NUM_NUM_SEP'),
             }
             type_label, pair_label = type_labels.get(pair_type, ('UNKNOWN', 'UNKNOWN'))
         else:

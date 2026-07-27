@@ -4,55 +4,41 @@ Advanced Combo List Generator for IPTV, account testing, and security research.
 
 ## Features
 
-### 1. Multiple Combo Types (33 Total)
+### 1. Multiple Combo Types (20 Total)
 
 | Type | Description |
 |------|-------------|
-| 1 | email:password (random email:pass combos) |
-| 2 | username:password (random user:pass combos) |
-| 3 | key:value (different) - Random alphanumeric |
-| 4 | key:key (same) - Random alphanumeric |
-| 5 | key:value (different) - Random numeric only |
-| 6 | key:key (same) - Random numeric only |
-| 7 | Known IPTV portal defaults (admin:admin, mag:mag, etc.) |
-| 8 | MAC:MAC pairs (MAG/STB device MAC addresses) |
-| 9 | MAC:PIN pairs (MAC with common IPTV PIN codes) |
-| 10 | MAC:PortalURL (MAC with portal URL) |
-| 11 | MAC:User:Pass (MAC with portal credentials) |
-| 12 | Portal User:Pass (IPTV panel login combos) |
-| 13 | MAC:M3U_URL (MAC with m3u playlist URL) |
-| 14 | User:Pass@URL (Xtream Codes format: user:pass@url) |
-| 15 | MAC addresses only (one per line, custom prefix) |
-| 16 | **Alphanumeric Key : Numeric Value (separate lengths)** |
-| 17 | **Numeric Key : Alphanumeric Value (separate lengths)** |
-| 18 | **Indian names : names** (e.g., RahulSharma123:AnitaPatel456) |
-| 19 | **Pakistani names : names** (e.g., AliKhan456:FatimaAli789) |
-| 20 | **European names : names** (e.g., HansMueller789:AnnaSchmidt123) |
-| 21 | **American names : names** (e.g., JohnSmith999:EmilyJohnson456) |
-| 22 | **Indian names : passwords** (e.g., RahulSharma123:Pass1234) |
-| 23 | **Pakistani names : passwords** (e.g., AliKhan456:Pass4567) |
-| 24 | **European names : passwords** (e.g., HansMueller789:Pass7890) |
-| 25 | **American names : passwords** (e.g., JohnSmith999:Pass9999) |
-| 26 | **Indian first names only : names** (variations) |
-| 27 | **Pakistani first names only : names** (variations) |
-| 28 | **European first names only : names** (variations) |
-| 29 | **American first names only : names** (variations) |
-| 30 | **Indian first names only : passwords** (variations) |
-| 31 | **Pakistani first names only : passwords** (variations) |
-| 32 | **European first names only : passwords** (variations) |
-| 33 | **American first names only : passwords** (variations) |
+| 1 | **Key:Value (different)** - Random alphanumeric |
+| 2 | **Key:Key (same)** - Random alphanumeric |
+| 3 | **Key:Value (different)** - Random numeric only |
+| 4 | **Key:Key (same)** - Random numeric only |
+| 5 | **Mixed Key:Value** - Alphanumeric Key : Numeric Value (separate lengths) |
+| 6 | **Mixed Key:Value** - Numeric Key : Alphanumeric Value (separate lengths) |
+| 7 | **Known IPTV Portal Defaults** (admin:admin, mag:mag, etc.) |
+| 8 | **MAC Address Pairs** (MAC:MAC, MAC:PIN, MAC:Portal, MAC:User:Pass) |
+| 9 | **Portal User:Pass** (IPTV panel login combos) |
+| 10 | **MAC:M3U_URL** (MAC with m3u playlist URL) |
+| 11 | **Xtream Codes URL** (user:pass@url format) |
+| 12 | **Server:User:Pass:Expire** (multi-line server format) |
+| 13 | **M3U Plus URL** (direct playlist URL) |
+| 14 | **Name-based Key:Value** (Indian/Pakistani/European/American names) |
+| 15 | **Numeric Patterns** (same, similar, from samples) |
+| 16 | **MAC Addresses Only** (one per line, custom prefix) |
+| 17 | **Email:Password** (random email:pass combos) |
+| 18 | **Username:Password** (random alphanumeric user:pass) |
+| 19 | **Name:name@separator** (two names with 1-3 char separator) |
+| 20 | **Number:number@separator** (two numbers with 1-3 char separator) |
 
 ### 2. Flexible Length Options
 
 - **Same length**: Single length for both key and value
 - **Different lengths**: Separate custom lengths for key and value
-- **NEW**: Alphanumeric key with numeric value (different lengths)
-- **NEW**: Numeric key with alphanumeric value (different lengths)
+- **Mixed types**: Alphanumeric key with numeric value / Numeric key with alphanumeric value (separate lengths)
 
 ### 3. Multi-threading Support
 
-- Parallel generation for large batches (1000+ combos)
-- Configurable thread count
+- Parallel generation for large batches (100+ combos)
+- Configurable thread count (up to 32)
 - Progress tracking with ETA
 
 ### 4. IPTV-Specific Features
@@ -61,27 +47,33 @@ Advanced Combo List Generator for IPTV, account testing, and security research.
 - Common portal default credentials
 - Common PIN codes for parental locks
 - Portal paths and ports from real deployments
+- Real server domains (opplex.ch, opplex.tv)
+- Real username patterns from sample data
 
-### 5. Name-Based Generation (NEW)
+### 5. Name-Based Generation
 
-- **Indian names**: 100+ first names, 50+ last names (Hindi, Punjabi, Bengali, etc.)
-- **Pakistani names**: 50+ first names, 30+ last names (Urdu, Punjabi, Sindhi, etc.)
-- **European names**: 100+ first names, 80+ last names (German, French, Spanish, etc.)
-- **American names**: 100+ first names, 100+ last names (from US census data)
+- **Indian names**: 100+ first names, 50+ last names
+- **Pakistani names**: 50+ first names, 30+ last names
+- **European names**: 100+ first names, 80+ last names
+- **American names**: 100+ first names, 100+ last names
 - **Two modes**: name:name pairs or name:password pairs
 - Multiple username patterns (first.last, first_last, firstlast, initial+last, etc.)
 - Optional numeric suffixes (1-9999)
 
-### 6. First-Name-Only Generation (NEW)
+### 6. First-Name-Only Generation
 
 Generate combos using only first names with multiple variations:
 - **Key patterns**: `first123`, `first123fir`, `first123`, `fFirst123`, `first_123`, `first.123`, `first123x`
 - **Value patterns** (names): Same variations with different first names
 - **Value patterns** (passwords): Random alphanumeric passwords
 - 4 regions: Indian, Pakistani, European, American
-- Works with multi-threading
 
-### 7. Output Directory
+### 7. Security Features (NEW)
+
+- **Safe character set only**: alphanumeric + `!@#$%`
+- **Excludes problematic characters**: `'`, `"`, `^`, `~`, `` ` ``, `+`, `*`, `<`, `>`, `/`, `\`, `?`, `(`, `)`, `|`, `;`, `_`, `-`, `=`
+
+### 8. Output Directory
 
 - **Android/Termux**: Saves to `/sdcard/combo/` folder
 - **Other OS**: Saves to `./output/` folder in current directory
@@ -143,6 +135,20 @@ Sandeep_789:Neha.567
 YS_COMBO_NAMES_AMERICAN_FIRSTONLY_PASS_8_202607181200.txt
 John4567joh:aBcD1234
 Mary.789:PassWord567
+```
+
+### Name:name@separator (NEW)
+```
+YS_COMBO_NAMESEP_NAME_NAME_SEP_8_202607181200.txt
+khan32:rehanM
+tayyaba6198:hamza09B
+```
+
+### Number:number@separator (NEW)
+```
+YS_COMBO_NUMSEP_NUM_NUM_SEP_8_202607181200.txt
+143251:232312_rf
+141888:300003!
 ```
 
 ## Requirements
