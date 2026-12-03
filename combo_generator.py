@@ -6,8 +6,10 @@ import time
 import threading
 import os
 import platform
+import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
+import itertools
 
 
 """
@@ -64,15 +66,39 @@ FEATURES:
    - Safe character set only: alphanumeric + !@#$%
    - Excludes problematic chars: ', ", ^, ~, `, +, *, <, >, /, \, ?, (, ), |, ;, _, -, =
 
-6. Output:
+6. Wordlist Generation (one word per line):
+   - Numeric only (0-9)
+   - Alphanumeric only (letters + digits)
+   - Alphanumeric + symbols (letters + digits + !@#$%)
+   - Alphanumeric + symbols in a custom pattern
+     (?l lowercase, ?u uppercase, ?d digit, ?s symbol, ?a alphanumeric,
+      ?b alphanumeric + symbols, ?? literal '?', any other char kept as-is)
+   - Single length or a range of lengths (min-max)
+   - Duplicate-free; small word spaces are enumerated completely
+   - Warns whenever fewer unique words exist than were requested, and
+     refuses requests above 5,000,000 words per run
+   - Non-interactive flags: --wordlist [numeric|alphanumeric|
+     alphanumeric-symbols|pattern] with -n/--count, --length,
+     --min-length/--max-length, --pattern and -o/--output
+
+7. Output:
    - Auto-named files: YS_COMBO_[TYPE]_[PAIR]_[LENGTH]_[TIMESTAMP].txt
    - Different lengths: YS_COMBO_[TYPE]_[PAIR]_K{key_len}_V{val_len}_[TIMESTAMP].txt
+   - Wordlists: YS_WORDLIST_[TYPE]_[LENGTH]_[TIMESTAMP].txt
    - On Android/Termux: Saved to /sdcard/combo/ folder
 
 USAGE:
 ------
 Run interactively: python combo_generator.py
-Follow prompts to select type, count, lengths, and threading options.
+Choose a combo list or a wordlist, then follow the prompts for type,
+count, lengths/pattern, and threading options.
+
+Non-interactive wordlist generation:
+  python combo_generator.py --wordlist numeric --length 6 -n 100000
+  python combo_generator.py --wordlist alphanumeric --min-length 6 --max-length 9 -n 50000
+  python combo_generator.py --wordlist alphanumeric-symbols --length 8 -n 20000
+  python combo_generator.py --wordlist pattern --pattern '?l?l?l?l?d?d?s' -n 10000
+  python combo_generator.py --wordlist numeric --length 4 -n 500 -o mylist.txt
 
 REQUIREMENTS:
 -------------
@@ -1049,6 +1075,263 @@ def generate_number_number_separator():
     return f"{num1}:{num2}{extra}"
 
 
+# ---------------------------------------------------------------------------
+# Wordlist generation (one word per line)
+# ---------------------------------------------------------------------------
+
+# Wordlist types: name -> (file label, available characters)
+WORDLIST_CHARSETS = {
+    'numeric': ('NUMERIC', string.digits),
+    'alphanumeric': ('ALPHANUM', string.ascii_letters + string.digits),
+    'alphanumeric-symbols': ('ALPHANUM_SYMBOLS', string.ascii_letters + string.digits + SAFE_SYMBOLS),
+}
+
+# Interactive menu choice -> wordlist type name
+WORDLIST_MENU_CHOICES = {
+    '1': 'numeric',
+    '2': 'alphanumeric',
+    '3': 'alphanumeric-symbols',
+}
+
+# Pattern tokens, each one produces exactly one character
+WORDLIST_PATTERN_TOKENS = {
+    '?l': string.ascii_lowercase,
+    '?u': string.ascii_uppercase,
+    '?d': string.digits,
+    '?s': SAFE_SYMBOLS,
+    '?a': string.ascii_letters + string.digits,
+    '?b': string.ascii_letters + string.digits + SAFE_SYMBOLS,
+}
+
+# Most words generated in one run. Word spaces at or below this size are
+# enumerated completely; anything larger is sampled randomly (and refused when
+# the request itself exceeds this limit, to avoid a runaway generation).
+MAX_WORDLIST_WORDS = 5000000
+
+
+def parse_wordlist_pattern(pattern):
+    """Split a wordlist mask into per-position character sets.
+
+    Tokens: ?l lowercase, ?u uppercase, ?d digit, ?s symbol, ?a alphanumeric,
+    ?b alphanumeric + symbols, ?? literal '?'. Any other character is a literal.
+    """
+    tokens = []
+    i = 0
+    while i < len(pattern):
+        char = pattern[i]
+        if char == '?':
+            if i + 1 >= len(pattern):
+                raise ValueError("pattern ends with a lone '?' (write '??' for a literal '?')")
+            code = '?' + pattern[i + 1].lower()
+            if code == '??':
+                tokens.append('?')
+            elif code in WORDLIST_PATTERN_TOKENS:
+                tokens.append(WORDLIST_PATTERN_TOKENS[code])
+            else:
+                raise ValueError(f"unknown token '?{pattern[i + 1]}'")
+            i += 2
+        else:
+            tokens.append(char)
+            i += 1
+
+    if not tokens:
+        raise ValueError("pattern is empty")
+    return tokens
+
+
+def wordlist_charset_space(charset, min_length, max_length):
+    """Number of unique words a charset can produce for the given lengths."""
+    return sum(len(charset) ** length for length in range(min_length, max_length + 1))
+
+
+def wordlist_pattern_space(tokens):
+    """Number of unique words a pattern can produce."""
+    space = 1
+    for token in tokens:
+        space *= len(token)
+    return space
+
+
+def wordlist_space(charset=None, min_length=0, max_length=0, tokens=None):
+    """Number of unique words the given wordlist settings can produce."""
+    if tokens is not None:
+        return wordlist_pattern_space(tokens)
+    return wordlist_charset_space(charset, min_length, max_length)
+
+
+def enumerate_charset_words(charset, min_length, max_length):
+    """Yield every word the charset can produce, shortest length first."""
+    for length in range(min_length, max_length + 1):
+        for parts in itertools.product(charset, repeat=length):
+            yield ''.join(parts)
+
+
+def enumerate_pattern_words(tokens):
+    """Yield every word the pattern can produce."""
+    for parts in itertools.product(*tokens):
+        yield ''.join(parts)
+
+
+def generate_random_words(count, make_word):
+    """Collect up to `count` unique random words produced by make_word()."""
+    words = []
+    seen = set()
+    attempts = 0
+    max_attempts = count * 100 + 1000
+    start_time = time.time()
+
+    while len(words) < count and attempts < max_attempts:
+        word = make_word()
+        attempts += 1
+        if word in seen:
+            continue
+        seen.add(word)
+        words.append(word)
+        if len(words) % 1000 == 0:
+            show_progress(len(words), count, start_time, "Generating: ")
+
+    show_progress(len(words), count, start_time, "Generating: ")
+    sys.stdout.write('\n')
+    sys.stdout.flush()
+    return words
+
+
+def create_wordlist(count, charset=None, min_length=0, max_length=0, tokens=None):
+    """Generate up to `count` unique words for the given wordlist settings.
+
+    Returns the list of words, or None when the request is refused (the reason
+    is printed). Fewer words than requested are never returned silently: a
+    warning is printed whenever the settings cannot fill the request.
+    """
+    space = wordlist_space(charset, min_length, max_length, tokens)
+    print(f"\n{space:,} unique word(s) possible with these settings.")
+
+    if count > space:
+        print(f"Warning: only {space:,} unique word(s) can be produced, "
+              f"but {count:,} were requested.")
+        if space > MAX_WORDLIST_WORDS:
+            print(f"Refusing to generate {space:,} words in one run "
+                  f"(limit: {MAX_WORDLIST_WORDS:,}). Lower the count, or narrow "
+                  f"the length range or pattern.")
+            return None
+        count = space
+        print(f"Generating all {space:,} possible word(s) instead.")
+    elif count > MAX_WORDLIST_WORDS:
+        print(f"Refusing to generate {count:,} words in one run "
+              f"(limit: {MAX_WORDLIST_WORDS:,}). Lower the count.")
+        return None
+
+    if count == space:
+        print("Enumerating every possible word...")
+        if tokens is not None:
+            words = list(enumerate_pattern_words(tokens))
+        else:
+            words = list(enumerate_charset_words(charset, min_length, max_length))
+    elif tokens is not None:
+        words = generate_random_words(
+            count, lambda: ''.join(random.choice(token) for token in tokens)
+        )
+    else:
+        def make_word():
+            length = random.randint(min_length, max_length)
+            return ''.join(random.choice(charset) for _ in range(length))
+
+        words = generate_random_words(count, make_word)
+
+    if len(words) < count:
+        print(f"Warning: only {len(words):,} unique word(s) could be generated "
+              f"out of {count:,} requested; duplicates were discarded and the "
+              f"word space was exhausted.")
+
+    return words
+
+
+def ask_positive_int(prompt, default=None):
+    """Prompt until the user enters a positive integer."""
+    while True:
+        raw = input(prompt).strip()
+        if not raw and default is not None:
+            return default
+        try:
+            value = int(raw)
+            if value > 0:
+                return value
+            print("Please enter a positive number.")
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+
+def generate_wordlist_flow():
+    """Prompt for wordlist options, generate the words and save them to a file."""
+    print("\n=== Wordlist Generator ===\n")
+
+    print("Select wordlist type:")
+    print(" 1. Numeric only (0-9)")
+    print(" 2. Alphanumeric only (letters + digits)")
+    print(" 3. Alphanumeric + symbols (letters + digits + !@#$%)")
+    print(" 4. Alphanumeric + symbols in a custom pattern")
+    while True:
+        word_type = input("Enter choice (1-4) [2]: ").strip() or '2'
+        if word_type in WORDLIST_MENU_CHOICES or word_type == '4':
+            break
+        print("Invalid choice. Enter 1-4.")
+
+    tokens = None
+    charset = None
+    min_length = 0
+    max_length = 0
+    type_label = ""
+    length_label = ""
+
+    if word_type == '4':
+        print("\nPattern tokens (each one produces a single character):")
+        print("  ?l lowercase letter   ?u uppercase letter   ?d digit")
+        print("  ?s symbol (!@#$%)     ?a alphanumeric        ?b alphanumeric + symbols")
+        print("  ?? literal '?'        any other character is kept as-is")
+        while True:
+            pattern = input("Enter pattern (e.g. ?l?l?l?l?d?d?s): ").strip()
+            try:
+                tokens = parse_wordlist_pattern(pattern)
+                break
+            except ValueError as error:
+                print(f"Invalid pattern: {error}")
+        type_label = "PATTERN"
+        length_label = f"PATTERN{len(tokens)}"
+    else:
+        type_label, charset = WORDLIST_CHARSETS[WORDLIST_MENU_CHOICES[word_type]]
+        print("\nLength options:")
+        print("1. Single length")
+        print("2. Range of lengths (min-max)")
+        while True:
+            length_mode = input("Enter choice (1-2) [1]: ").strip() or '1'
+            if length_mode in ('1', '2'):
+                break
+            print("Invalid choice. Enter 1 or 2.")
+
+        if length_mode == '1':
+            min_length = ask_positive_int("Enter word length: ")
+            max_length = min_length
+        else:
+            min_length = ask_positive_int("Enter minimum length: ")
+            max_length = ask_positive_int("Enter maximum length: ")
+            if max_length < min_length:
+                min_length, max_length = max_length, min_length
+                print(f"Swapped to {min_length}-{max_length}.")
+        length_label = str(min_length) if min_length == max_length else f"L{min_length}-{max_length}"
+
+    while True:
+        count = ask_positive_int("Enter number of words to generate: ")
+        words = create_wordlist(count, charset=charset, min_length=min_length,
+                                max_length=max_length, tokens=tokens)
+        if words is not None:
+            break
+        print("Nothing was generated. Please enter a smaller number of words.")
+
+    filepath = write_wordlist_file(words, type_label, length_label)
+    print(f"\nSuccessfully generated {len(words):,} words")
+    print(f"Output saved to: {filepath}")
+
+
 def get_user_input():
     """Get all required inputs from user."""
     print("=== Combo List Generator ===\n")
@@ -1743,6 +2026,21 @@ def generate_combos_parallel(count, key_length, value_length, pair_type, prefix=
     return [c for c in combos if c]
 
 
+def get_output_dir():
+    """Return the directory generated files are written to, creating it if needed."""
+    if IS_ANDROID or IS_TERMUX:
+        output_dir = os.path.join("/sdcard", "combo")
+    else:
+        output_dir = os.path.join(os.getcwd(), "output")
+
+    try:
+        os.makedirs(output_dir, exist_ok=True)
+    except (OSError, PermissionError):
+        output_dir = os.getcwd()
+
+    return output_dir
+
+
 def write_output_file(combos, type_label, pair_label, key_length, value_length):
     """Write combos to file with specified naming pattern."""
     timestamp = datetime.datetime.now().strftime("%Y%m%d%H%M")
@@ -1750,29 +2048,170 @@ def write_output_file(combos, type_label, pair_label, key_length, value_length):
         filename = f"YS_COMBO_{type_label}_{pair_label}_{key_length}_{timestamp}.txt"
     else:
         filename = f"YS_COMBO_{type_label}_{pair_label}_K{key_length}_V{value_length}_{timestamp}.txt"
-    
-    # Determine output directory
-    if IS_ANDROID or IS_TERMUX:
-        output_dir = os.path.join("/sdcard", "combo")
-    else:
-        output_dir = os.path.join(os.getcwd(), "output")
-    
-    try:
-        os.makedirs(output_dir, exist_ok=True)
-    except (OSError, PermissionError):
-        output_dir = os.getcwd()
-    
-    filepath = os.path.join(output_dir, filename)
-    
+
+    filepath = os.path.join(get_output_dir(), filename)
+
     with open(filepath, 'w') as f:
         for combo in combos:
             f.write(combo + '\n')
-    
+
     return filepath
 
 
-def main():
+def write_words_to_file(words, filepath):
+    """Write one word per line to filepath, creating its directory if needed."""
+    parent = os.path.dirname(os.path.abspath(filepath))
+    os.makedirs(parent, exist_ok=True)
+
+    with open(filepath, 'w') as f:
+        for word in words:
+            f.write(word + '\n')
+
+    return filepath
+
+
+def write_wordlist_file(words, type_label, length_label):
+    """Write a wordlist (one word per line) to file with specified naming pattern."""
+    timestamp = datetime.datetime.now().strftime("%Y%m%d%H%M")
+    filename = f"YS_WORDLIST_{type_label}_{length_label}_{timestamp}.txt"
+    return write_words_to_file(words, os.path.join(get_output_dir(), filename))
+
+
+# ---------------------------------------------------------------------------
+# Command line interface (non-interactive wordlist generation)
+# ---------------------------------------------------------------------------
+
+def build_arg_parser():
+    """Build the argument parser; running without arguments stays interactive."""
+    parser = argparse.ArgumentParser(
+        prog="combo_generator.py",
+        description=(
+            "YS Combo Generator - combo list and wordlist generator. "
+            "Run without arguments for the interactive menu."
+        ),
+        epilog=(
+            "examples:\n"
+            "  python combo_generator.py --wordlist numeric --length 6 -n 100000\n"
+            "  python combo_generator.py --wordlist alphanumeric --min-length 6 --max-length 9 -n 50000\n"
+            "  python combo_generator.py --wordlist alphanumeric-symbols --length 8 -n 20000\n"
+            "  python combo_generator.py --wordlist pattern --pattern '?l?l?l?l?d?d?s' -n 10000\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "--wordlist",
+        choices=list(WORDLIST_CHARSETS) + ["pattern"],
+        help="generate a wordlist non-interactively with this character set",
+    )
+    parser.add_argument("-n", "--count", type=int, help="number of words to generate")
+    parser.add_argument("--length", type=int, help="single word length")
+    parser.add_argument("--min-length", type=int,
+                        help="minimum word length (use with --max-length)")
+    parser.add_argument("--max-length", type=int,
+                        help="maximum word length (use with --min-length)")
+    parser.add_argument("--pattern",
+                        help="wordlist mask, e.g. '?l?l?d?d?s' (use with --wordlist pattern)")
+    parser.add_argument("-o", "--output",
+                        help="write to this file instead of the auto-named file in the output folder")
+    return parser
+
+
+def resolve_cli_lengths(args, parser):
+    """Return (min_length, max_length) from --length or --min-length/--max-length."""
+    if args.length is not None:
+        if args.min_length is not None or args.max_length is not None:
+            parser.error("use either --length or --min-length/--max-length, not both")
+        if args.length < 1:
+            parser.error("--length must be a positive number")
+        return args.length, args.length
+
+    if args.min_length is None or args.max_length is None:
+        parser.error("--length, or both --min-length and --max-length, is required")
+    if args.min_length < 1 or args.max_length < 1:
+        parser.error("--min-length and --max-length must be positive numbers")
+
+    min_length, max_length = args.min_length, args.max_length
+    if max_length < min_length:
+        min_length, max_length = max_length, min_length
+        print(f"Swapped lengths to {min_length}-{max_length}.")
+
+    return min_length, max_length
+
+
+def run_wordlist_cli(args, parser):
+    """Generate a wordlist from command-line flags and return an exit code."""
+    if args.count is None:
+        parser.error("--count/-n is required with --wordlist")
+    if args.count < 1:
+        parser.error("--count must be a positive number")
+
+    tokens = None
+    charset = None
+    min_length = 0
+    max_length = 0
+
+    if args.wordlist == 'pattern':
+        if not args.pattern:
+            parser.error("--pattern is required with --wordlist pattern")
+        if args.length is not None or args.min_length is not None or args.max_length is not None:
+            parser.error("--length/--min-length/--max-length cannot be used with --wordlist pattern")
+        try:
+            tokens = parse_wordlist_pattern(args.pattern)
+        except ValueError as error:
+            parser.error(f"invalid --pattern: {error}")
+        type_label = "PATTERN"
+        length_label = f"PATTERN{len(tokens)}"
+    else:
+        if args.pattern:
+            parser.error("--pattern can only be used with --wordlist pattern")
+        type_label, charset = WORDLIST_CHARSETS[args.wordlist]
+        min_length, max_length = resolve_cli_lengths(args, parser)
+        length_label = str(min_length) if min_length == max_length else f"L{min_length}-{max_length}"
+
+    words = create_wordlist(args.count, charset=charset, min_length=min_length,
+                            max_length=max_length, tokens=tokens)
+    if words is None:
+        return 1
+
+    if args.output:
+        filepath = write_words_to_file(words, args.output)
+    else:
+        filepath = write_wordlist_file(words, type_label, length_label)
+
+    print(f"\nSuccessfully generated {len(words):,} words")
+    print(f"Output saved to: {filepath}")
+    return 0
+
+
+def main(argv=None):
     try:
+        parser = build_arg_parser()
+        args = parser.parse_args(argv)
+
+        if args.wordlist:
+            return run_wordlist_cli(args, parser)
+
+        if any(value is not None for value in (args.count, args.length,
+                                                args.min_length, args.max_length,
+                                                args.pattern, args.output)):
+            parser.error(
+                "--count, --length, --min-length, --max-length, --pattern and "
+                "--output require --wordlist"
+            )
+
+        print("What do you want to generate?")
+        print("1. Combo list (key:value pairs)")
+        print("2. Wordlist (one word per line)")
+        while True:
+            mode = input("Enter choice (1-2) [1]: ").strip() or '1'
+            if mode in ('1', '2'):
+                break
+            print("Invalid choice. Enter 1 or 2.")
+
+        if mode == '2':
+            generate_wordlist_flow()
+            return 0
+
         count, key_length, value_length, pair_type, use_threads, num_threads = get_user_input()
         
         if use_threads and count > 100:
@@ -1809,7 +2248,7 @@ def main():
         
         print(f"\nSuccessfully generated {len(combos):,} combos")
         print(f"Output saved to: {filename}")
-        
+
     except KeyboardInterrupt:
         print("\n\nOperation cancelled by user.")
         sys.exit(1)
@@ -1819,4 +2258,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

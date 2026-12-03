@@ -80,14 +80,80 @@ Generate combos using only first names with multiple variations:
 - Auto-named files: `YS_COMBO_[TYPE]_[PAIR]_[LENGTH]_[TIMESTAMP].txt`
 - Different lengths: `YS_COMBO_[TYPE]_[PAIR]_K{key_len}_V{val_len}_[TIMESTAMP].txt`
 
+### 9. Wordlist Generation
+
+Generates a plain wordlist, one word per line, instead of key:value combos.
+
+| Type | Description |
+|------|-------------|
+| 1 | **Numeric only** - `0-9` |
+| 2 | **Alphanumeric only** - letters + digits |
+| 3 | **Alphanumeric + symbols** - letters + digits + `!@#$%` |
+| 4 | **Alphanumeric + symbols in a custom pattern** |
+
+**Length options**
+
+- **Single length** - every word has exactly the length you enter
+- **Range of lengths** - every word has a length between the minimum and maximum you enter (e.g. `6-9`)
+
+**Pattern tokens** (type 4, each token produces one character)
+
+| Token | Produces |
+|-------|----------|
+| `?l` | lowercase letter |
+| `?u` | uppercase letter |
+| `?d` | digit |
+| `?s` | symbol (`!@#$%`) |
+| `?a` | alphanumeric |
+| `?b` | alphanumeric + symbols |
+| `??` | literal `?` |
+| anything else | kept as-is (literal character) |
+
+Examples: `?l?l?l?l?d?d?s` -> `abcd12#`, `?u?u?d?d?d?d` -> `AB1234`, `pass?d?d` -> `pass42`.
+
+**Wordlist notes**
+
+- Output contains no duplicate words
+- If you ask for more words than the settings can produce, a warning is printed and every possible word is generated instead
+- If the settings cannot fill the request, a warning states how many unique words were actually produced
+- Word spaces of 5,000,000 or fewer are enumerated completely; larger ones are sampled randomly
+- **Per-run limit:** a request for more than 5,000,000 words is refused instead of being capped to a huge generation, so lower the count or narrow the length range/pattern
+- Auto-named files: `YS_WORDLIST_[TYPE]_[LENGTH]_[TIMESTAMP].txt`
+  - Single length: `YS_WORDLIST_NUMERIC_8_202607181200.txt`
+  - Range: `YS_WORDLIST_ALPHANUM_L6-9_202607181200.txt`
+  - Pattern: `YS_WORDLIST_PATTERN_PATTERN8_202607181200.txt`
+
 ## Usage
 
 ```bash
-# Interactive mode
+# Interactive mode (default)
 python combo_generator.py
 ```
 
-Follow prompts to select type, count, lengths, and threading options.
+First choose what to generate (combo list or wordlist), then follow the prompts to
+select type, count, lengths or pattern, and threading options.
+
+### Non-interactive wordlist flags
+
+```bash
+python combo_generator.py --wordlist numeric --length 6 -n 100000
+python combo_generator.py --wordlist alphanumeric --min-length 6 --max-length 9 -n 50000
+python combo_generator.py --wordlist alphanumeric-symbols --length 8 -n 20000
+python combo_generator.py --wordlist pattern --pattern '?l?l?l?l?d?d?s' -n 10000
+python combo_generator.py --wordlist numeric --length 4 -n 500 -o mylist.txt
+```
+
+| Flag | Description |
+|------|-------------|
+| `--wordlist {numeric,alphanumeric,alphanumeric-symbols,pattern}` | Wordlist type; required to leave interactive mode |
+| `-n`, `--count N` | Number of words to generate (required) |
+| `--length N` | Single word length |
+| `--min-length A`, `--max-length B` | Length range (a reversed pair is swapped) |
+| `--pattern MASK` | Pattern for `--wordlist pattern` (same tokens as above) |
+| `-o`, `--output PATH` | Write to this file instead of the auto-named file in the output folder |
+
+Without `--wordlist` and its flags the script stays interactive, and `--help` lists
+all options. Exit codes: `0` success, `1` refused/aborted generation, `2` invalid flags.
 
 ## Example Output
 
@@ -149,6 +215,30 @@ tayyaba6198:hamza09B
 YS_COMBO_NUMSEP_NUM_NUM_SEP_8_202607181200.txt
 143251:232312_rf
 141888:300003!
+```
+
+### Wordlist - Numeric, single length (4)
+```
+YS_WORDLIST_NUMERIC_4_202607181200.txt
+0427
+9103
+8831
+```
+
+### Wordlist - Alphanumeric + symbols, length range 6-8
+```
+YS_WORDLIST_ALPHANUM_SYMBOLS_L6-8_202607181200.txt
+Kp7#mz
+9Pa@nm8
+vR$bOrZ
+```
+
+### Wordlist - Pattern `?l?l?d?d?s`
+```
+YS_WORDLIST_PATTERN_PATTERN5_202607181200.txt
+rc69%
+eu06!
+np01@
 ```
 
 ## Requirements
